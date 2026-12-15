@@ -13,11 +13,11 @@ Give each worker a temporary scratch lane:
 
 ```text
 MOVE/
-├── WORKER-A/
+├── AGENT-GREEN/
 │   └── SESSION/
-├── WORKER-B/
+├── AGENT-BLUE/
 │   └── SESSION/
-└── WORKER-C/
+└── AGENT-ORANGE/
     └── SESSION/
 ```
 
@@ -40,8 +40,8 @@ The sequence belongs to the topic, not the worker. It continues across workers
 and dates.
 
 ```text
-MOVE/WORKER-A/SESSION/SES-26-12-15-library-01.md
-MOVE/WORKER-B/SESSION/SES-26-12-16-library-02.md
+MOVE/AGENT-GREEN/SESSION/SES-26-12-15-library-01.md
+MOVE/AGENT-BLUE/SESSION/SES-26-12-16-library-02.md
 ```
 
 Before starting or continuing a topic:
@@ -66,7 +66,7 @@ Before stopping:
 date: YYYY-MM-DD
 topic: short-lowercase-topic
 session: 1
-worker: WORKER-NAME
+worker: AGENT-GREEN
 status: active | blocked | review | complete | accepted
 canonical-room: PATH/TO/CANONICAL/FOLDER/
 continued-from: path/to/previous/session.md | none
