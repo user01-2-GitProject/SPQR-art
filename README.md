@@ -1,0 +1,37 @@
+# SPQR-art
+
+## 1. Here is what it is
+
+SPQR-art is the clean construction repository for SPQR: a living painting that
+holds real tools, projects, people, and agents. The empty canvas must already be
+a complete artwork. Tools enter through contracts owned by SPQR rather than
+bringing their source project's architecture with them.
+
+The first construction room is `I-CANVAS/`.
+
+## 2. Here is how to read it
+
+- Roman work lane first: `I` Codex with Jimmy, `II` OpenCode, `III` Hermes.
+- Room second: `CAN` canvas, with later rooms added only when prepared.
+- Role follows: `DOC`, `MANIFEST`, and eventually source classes.
+- Every folder begins with a small room card. A room card alone means the room
+  is prepared but not started.
+
+## 3. Here is where we are
+
+The new house is empty by design. The canvas rooms and admission rules are being
+prepared before any code is copied from the old repository.
+
+## 4. Here is what you can do
+
+Inspect the prepared rooms, approve their boundaries, then assign one packing
+ticket at a time. Packing copies files; it never deletes or renovates the source.
+
+## 5. Don't you ever do this
+
+- Do not copy an entire donor directory because one useful file lives there.
+- Do not modify the old repository during packing.
+- Do not install a component without a socket owned by SPQR.
+- Do not call a folder complete because it contains many files.
+- Do not bring Forum, Library, Colosseum, agents, or editor code into Canvas.
+- Do not erase provenance, licenses, failed attempts, or verification evidence.
