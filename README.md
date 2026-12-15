@@ -9,6 +9,18 @@ bringing their source project's architecture with them.
 
 The first construction room is `I-CANVAS/`.
 
+```mermaid
+flowchart TD
+    H["Human defines done"] --> A["Agents build in canonical rooms"]
+    A --> E["Evidence proves the work"]
+    E --> P["SPQR becomes the living artwork"]
+    P --> H
+```
+
+This repository is meant to be read by people as well as agents. Diagrams
+explain the systems; screenshots show exact states; short GIFs show how the
+artwork moves and feels. Product media follows `DOC/MED-product-visuals.md`.
+
 ## 2. Here is how to read it
 
 - Roman work lane first: `I` Codex with Jimmy, `II` OpenCode, `III` Hermes.

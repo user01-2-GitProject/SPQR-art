@@ -12,6 +12,18 @@ The filesystem answers three different questions:
 - `MOVE/` answers: **Who is working, and where may they make a mess?**
 - Session records answer: **What happened, and where should work resume?**
 
+```mermaid
+flowchart TD
+    M["MOVE scratch lane"] -->|"accepted work"| C["Canonical product room"]
+    C -->|"tests and captures"| E["Evidence"]
+    M -->|"session handoff"| S["Next worker"]
+    S -->|"continues directly"| C
+    E -->|"accepted lesson"| D["Permanent documentation"]
+```
+
+The arrows are the rule: scratch may feed the product, but it never becomes a
+second product. A new worker continues in the same canonical room.
+
 ## 1. One canonical product room
 
 Every product area has exactly one permanent room. Work on that product happens
@@ -98,6 +110,17 @@ worker lanes because the real work already lives in the canonical room.
 ```text
 MOVE/II-OPENCODE/SESSION/SES-26-12-15-library-01.md  BLOCKED
 MOVE/III-HERMES/SESSION/SES-26-12-16-library-02.md   COMPLETE
+```
+
+```mermaid
+sequenceDiagram
+    participant O as OpenCode
+    participant L as Canonical LIB
+    participant H as Hermes
+    O->>L: Begin library task
+    O-->>H: Write library-01 (blocked)
+    H->>L: Read current work and continue
+    H-->>H: Write library-02 (complete)
 ```
 
 The continuing worker must:

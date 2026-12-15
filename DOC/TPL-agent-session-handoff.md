@@ -28,6 +28,14 @@ records belong in `MOVE/<worker>/`.
 Never create competing product implementations in worker lanes. Worker names
 must not appear in permanent product folder or product file names.
 
+```mermaid
+flowchart LR
+    A["Agent scratch lane"] -->|"accepted changes"| C["One canonical room"]
+    A -->|"handoff record"| N["Next available agent"]
+    N -->|"continues"| C
+    C -->|"verified result"| E["Evidence and permanent docs"]
+```
+
 ## Session naming
 
 End every work period with:
