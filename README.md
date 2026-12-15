@@ -21,6 +21,15 @@ This repository is meant to be read by people as well as agents. Diagrams
 explain the systems; screenshots show exact states; short GIFs show how the
 artwork moves and feels. Product media follows `DOC/MED-product-visuals.md`.
 
+### Early windows proof of concept
+
+[![SPQR Roman workspace with the Praetorium window open](DOC/MEDIA/IMG/IMG-CAN-workspace-windows-poc-01.webp)](DOC/MEDIA/VID/VID-CAN-workspace-windows-poc-01.mp4)
+
+*Click the image for the 101-second proof of concept. It shows staggered window
+strips, full tools opening and resizing, windows collapsing back into their
+slots, and the workspace clearing to its Roman canvas. This is evidence of the
+direction, not the final Canvas presentation.*
+
 ## 2. Here is how to read it
 
 - Roman work lane first: `I` Codex with Jimmy, `II` OpenCode, `III` Hermes.
