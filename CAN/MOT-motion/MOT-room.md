@@ -14,6 +14,6 @@ Decorative animation with no state transition or feature-specific choreography.
 The full cycle feels physically connected, the latest user intent always wins,
 rapid reversals produce no ghost state, and reduced motion preserves meaning.
 
-The launch-specific motion follows `I-DOC-CAN-proof-of-life.md`: one bounded
-proof-of-life pulse that glazes into the workspace. Its duration is selected by
-visual review rather than inferred from the source asset's length.
+The launch-specific motion follows `MOT-proof-of-life.md`: one bounded proof-
+of-life pulse that glazes into the workspace. Its duration is selected by visual
+review rather than inferred from the source asset's length.
