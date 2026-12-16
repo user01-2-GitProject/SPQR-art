@@ -7,7 +7,7 @@ holds real tools, projects, people, and agents. The empty canvas must already be
 a complete artwork. Tools enter through contracts owned by SPQR rather than
 bringing their source project's architecture with them.
 
-The first construction room is `I-CANVAS/`.
+The first construction room is `CAN/`.
 
 ```mermaid
 flowchart TD
