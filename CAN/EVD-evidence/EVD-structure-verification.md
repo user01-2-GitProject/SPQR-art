@@ -11,7 +11,7 @@
 - Canonical folder names follow `SYS-session-handoff-protocol.md`:
   `SUR-surface/`, `COM-compositor/`, `SOC-sockets/`, `ART-visuals/`,
   `MOT-motion/`, and `EVD-evidence/`.
-- Worker identity remains in `MOVE/II-OPENCODE/SESSION/` and does not appear in
+- Worker identity remains in `MOVE/III-HERMES/SESSION/` for this session and does not appear in
   permanent Canvas paths.
 - No product source code or donor architecture was copied.
 - The Canvas manifest records prepared rooms, empty areas, preserved references,

@@ -2,7 +2,7 @@
 date: 2026-12-16
 topic: canonical-canvas
 session: 1
-worker: OpenCode
+worker: Hermes
 status: review
 canonical-room: CAN/
 continued-from: none
@@ -40,7 +40,7 @@ review; it must not be merged in this session.
 - Changed `README.md`, `DOC/DOC-MANIFEST.md`, and
   `DOC/MIG-construction-journal.md`.
 - Added this handoff at
-  `MOVE/II-OPENCODE/SESSION/SES-26-12-16-canonical-canvas-01.md`.
+  `MOVE/III-HERMES/SESSION/SES-26-12-16-canonical-canvas-01.md`.
 - Deleted the obsolete `I-CANVAS/` directory by moving its contents; no old
   source repository was modified.
 

@@ -2,7 +2,8 @@
 
 `CAN/` is the sole canonical Canvas room. It contains the current Canvas
 blueprint and evidence boundary; worker identity appears only in `MOVE/`, session
-records, and Git history.
+records, and Git history. This session's handoff is in
+`MOVE/III-HERMES/SESSION/SES-26-12-16-canonical-canvas-01.md`.
 
 ## Current state
 
