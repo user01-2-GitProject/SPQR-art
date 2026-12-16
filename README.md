@@ -7,7 +7,8 @@ holds real tools, projects, people, and agents. The empty canvas must already be
 a complete artwork. Tools enter through contracts owned by SPQR rather than
 bringing their source project's architecture with them.
 
-The first construction room is `I-CANVAS/`.
+The sole canonical Canvas room is `CAN/`. Its room card and manifest define the
+boundary; its subrooms hold only Canvas responsibilities.
 
 ```mermaid
 flowchart TD
@@ -40,8 +41,10 @@ direction, not the final Canvas presentation.*
 
 ## 3. Here is where we are
 
-The new house is empty by design. The canvas rooms and admission rules are being
-prepared before any code is copied from the old repository.
+The new house is empty by design. `CAN/` is prepared with room cards, a manifest,
+and an evidence boundary; its implementation areas remain empty until admission
+rules and verification gates are satisfied. No code has been copied from the old
+repository.
 
 ## 4. Here is what you can do
 
