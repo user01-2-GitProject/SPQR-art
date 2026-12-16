@@ -60,3 +60,30 @@ A long video documents a feature; a short loop communicates an idea.
 - The Roman Canvas is visible at both ends of the loop.
 - The file is optimized enough that opening the README does not feel heavy.
 - The long walkthrough remains clearly labeled as historical POC evidence.
+
+---
+
+## Entry 002 — Worker identity must not become product structure
+
+**Date:** December 16, 2026
+**Area:** Canvas filesystem and construction protocol
+**Status:** Decision accepted; Canvas implementation remains empty
+
+### What reality showed us
+
+The prepared Canvas lived under `I-CANVAS/`, which encoded an earlier room shape
+rather than the repository's newer rule: worker identity belongs in `MOVE/`, while
+permanent product structure names responsibilities.
+
+### What changed
+
+The useful room cards and proof-of-life contract were moved into the sole
+canonical `CAN/` room and renamed to the documented responsibility folders:
+`SUR-surface/`, `COM-compositor/`, `SOC-sockets/`, `ART-visuals/`, `MOT-motion/`,
+and `EVD-evidence/`. No product source or donor architecture was imported.
+
+### The construction lesson
+
+A migration is complete only when the filesystem, links, manifest, evidence, and
+handoff protocol tell the same story. Empty implementation areas are an honest
+state and should remain empty until a bounded admission task is accepted.
