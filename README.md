@@ -7,7 +7,7 @@ holds real tools, projects, people, and agents. The empty canvas must already be
 a complete artwork. Tools enter through contracts owned by SPQR rather than
 bringing their source project's architecture with them.
 
-The first construction room is `I-CANVAS/`.
+The canonical Canvas room is [CAN/](CAN/CAN-MANIFEST.md).
 
 ```mermaid
 flowchart TD
@@ -32,9 +32,11 @@ direction, not the final Canvas presentation.*
 
 ## 2. Here is how to read it
 
-- Roman work lane first: `I` Codex with Jimmy, `II` OpenCode, `III` Hermes.
-- Room second: `CAN` canvas, with later rooms added only when prepared.
-- Role follows: `DOC`, `MANIFEST`, and eventually source classes.
+- Product rooms name responsibilities: `CAN` means Canvas.
+- Subfolders name their responsibility: `SUR-surface`, `COM-compositor`,
+  `SOC-sockets`, `ART-visuals`, `MOT-motion`, and `EVD-evidence`.
+- Files begin with their room or responsibility code, followed by their purpose.
+- Worker lanes belong under `MOVE/` only: `I-CODEX`, `II-OPENCODE`, `III-HERMES`.
 - Every folder begins with a small room card. A room card alone means the room
   is prepared but not started.
 
