@@ -60,3 +60,28 @@ A long video documents a feature; a short loop communicates an idea.
 - The Roman Canvas is visible at both ends of the loop.
 - The file is optimized enough that opening the README does not feel heavy.
 - The long walkthrough remains clearly labeled as historical POC evidence.
+
+---
+
+## Entry 002 — Make the next task easy to find
+
+During the first Canvas migration, agents encountered two versions of the
+folder rules. The accepted migration established `CAN/` as the canonical room
+and preserved the original blueprint. A later agent explained the system
+correctly on its first read but pointed out that finding the active task meant
+searching through session records.
+
+We added a root task pointer and an ordered onboarding checklist. The pointer
+names the topic and next action. The room manifest holds the room status, and
+the numbered session records hold the work history. [PR #6](https://github.com/user01-2-GitProject/SPQR-art/pull/6)
+
+The old `I-CANVAS/` path was already absent from GitHub, but six empty
+subfolders were still present in the local checkout. Git tracks files, so
+the tracked tree and the local directory listing told different stories.
+We removed the empty local directories with `rmdir` and added a migration
+step to verify the destination, inspect the exact retired path, and preserve
+any files still there. [PR #7](https://github.com/user01-2-GitProject/SPQR-art/pull/7)
+
+The next onboarding trial can start with only the repo. Check whether the
+agent finds the first Canvas fixture, its acceptance cases, and its handoff
+lane before editing.
