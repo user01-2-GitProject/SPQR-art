@@ -36,3 +36,19 @@ session. From the repository root run `npm install --no-save --package-lock=fals
 Local Chromium startup failed on sandbox socket permissions. A local jsdom
 smoke test covered lifecycle and style changes. GitHub Actions supplied
 the browser geometry and keyboard evidence. Physical monitors remain untested.
+
+## 2026-12-17 manual resizing
+
+[Chromium run 50183261899](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50183261899)
+passed at `09fd439` with the same runner and installation steps above.
+
+| Check | Observed result |
+| --- | --- |
+| Drag each edge and corner out 20 pixels and back | Opposite edges stayed fixed and the original rectangle returned |
+| Overshoot the Draft limits | Size stopped at 800 × 600 and 310 × 180 |
+| Right arrow then Shift + Down on the grip | Width increased by 10 and height by 1 |
+| Stow and restore | 320 × 181, “Rome” and field focus survived |
+| Original six cases | All passed |
+
+The local DOM check simulated geometry and capture. Chromium exercised mouse
+input and keyboard navigation. Physical touchscreen behavior remains untested.
