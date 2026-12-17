@@ -7,7 +7,13 @@ Before acting:
 3. Read the [session protocol](DOC/SYS-session-handoff-protocol.md) and the
    highest-numbered session for that topic across all worker lanes.
 4. Read the destination room card and manifest.
-5. Work in the assigned room and record the handoff in your own lane.
+5. Work in the assigned room.
+6. After a folder migration, verify the intended files are present at the
+   destination and inspect the exact retired path, including hidden files.
+   Remove verified empty directories with `rmdir`, deepest first. If any
+   files remain, preserve them and record the path in the handoff. Keep
+   intentionally empty folders that still serve a purpose.
+7. Record the handoff in your own lane.
 
 Temporary scratch lanes:
 
