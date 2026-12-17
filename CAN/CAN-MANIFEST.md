@@ -9,14 +9,13 @@ the full product acceptance gate. Worker scratch material belongs in `MOVE/`.
 | --- | --- | --- | --- |
 | `SUR-surface/` | Surface room card | Viewport implementation and tests | Prepared |
 | `COM-compositor/` | Compositor room card | Geometry, focus, persistence and recovery | Prepared |
-| `SOC-sockets/` | Socket responsibilities | First concrete socket contract and checks | Prepared |
+| `SOC-sockets/` | [First fixture contract](SOC-sockets/SOC-fixture-contract.md) | Runtime implementation and fixture tests | Contract ready for review |
 | `ART-visuals/` | Art acceptance criteria | Approved empty scene and provenance | Prepared |
 | `MOT-motion/` | Motion card and proof-of-life specification | Playback and interaction implementation | Prepared |
 | `EVD-evidence/` | Structural verification receipt | Product behavior captures and tests | Structure verified |
 
-Next task: define the first Canvas socket contract and its acceptance cases for
-a generic fixture. Incoming components must fit the Canvas-owned contract.
-Review this structure before beginning implementation.
+Next task: review the first socket contract, then implement it for a generic
+fixture and run its runtime acceptance cases.
 
 Verification: [EVD-structure-verification.md](EVD-evidence/EVD-structure-verification.md).
 
