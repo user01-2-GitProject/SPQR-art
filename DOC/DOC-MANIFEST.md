@@ -12,3 +12,6 @@ how its repository is read.
 
 Future documents belong here only when they explain a durable system,
 decision, or construction lesson. Temporary notes remain in `MOVE/`.
+
+The Canvas reference room is [CAN](../CAN/CAN-MANIFEST.md). Its manifest
+distinguishes completed structural work from pending product implementation.

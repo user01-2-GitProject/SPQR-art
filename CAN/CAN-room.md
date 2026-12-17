@@ -16,12 +16,12 @@ agent, Bridge, or editor implementations.
 
 | Subroom | Responsibility |
 |---|---|
-| `CAN-surface/` | Full-screen host, viewport, environmental layers |
-| `CAN-compositor/` | Position, size, z-order, focus, bounds, composition |
-| `CAN-sockets/` | SPQR-owned female contracts for incoming components |
-| `CAN-art/` | Scenes, materials, light, typography, sound identity |
-| `CAN-motion/` | Summon, arrange, snap, stow, interruption, reduced motion |
-| `CAN-evidence/` | Tests, screenshots, clips, performance and approval receipts |
+| `SUR-surface/` | Full-screen host, viewport, environmental layers |
+| `COM-compositor/` | Position, size, z-order, focus, bounds, composition |
+| `SOC-sockets/` | SPQR-owned female contracts for incoming components |
+| `ART-visuals/` | Scenes, materials, light, typography, sound identity |
+| `MOT-motion/` | Summon, arrange, snap, stow, interruption, reduced motion |
+| `EVD-evidence/` | Tests, screenshots, clips, performance and approval receipts |
 
 ## Definition of done
 
