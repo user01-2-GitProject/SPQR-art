@@ -19,11 +19,11 @@ function createCanvas(root) {
       let x = (innerWidth - width) / 2
       let y = 56
 
-      function resize(w = width, h = height) {
+      function resize(w = width, h = height, left = x, top = y) {
         width = clamp(w, adapter.min[0], Math.min(innerWidth, adapter.max[0]))
         height = clamp(h, adapter.min[1], Math.min(innerHeight, adapter.max[1]))
-        x = clamp(x, 0, innerWidth - width)
-        y = clamp(y, 0, innerHeight - height)
+        x = clamp(left, 0, innerWidth - width)
+        y = clamp(top, 0, innerHeight - height)
         Object.assign(panel.style, {
           left: x + 'px', top: y + 'px', width: width + 'px', height: height + 'px'
         })
@@ -53,6 +53,7 @@ function createCanvas(root) {
         fixture?.dispose()
       }
       body.addEventListener("focusin", event => { last = event.target })
+      installResize(panel, adapter, resize)
       live.set(key, {show, resize, panel})
       try {
         fixture = adapter.mount(body)

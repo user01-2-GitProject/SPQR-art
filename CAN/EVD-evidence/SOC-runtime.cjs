@@ -43,6 +43,39 @@ async function run(browser) {
   await focused(field)
   await reachable()
   await field.fill('Rome')
+  const original = await panel.boundingBox()
+  async function drag(side, dx, dy) {
+    const b = await panel.locator('.resize.' + side).boundingBox()
+    const x = b.x + b.width - 3, y = b.y + b.height - 3
+    await page.mouse.move(x, y)
+    await page.mouse.down()
+    await page.mouse.move(x + dx, y + dy, {steps:4})
+    await page.mouse.up()
+  }
+  for (const side of ['n','s','w','e','nw','ne','sw','se']) {
+    const dx = side.includes('w') ? -20 : side.includes('e') ? 20 : 0
+    const dy = side.includes('n') ? -20 : side.includes('s') ? 20 : 0
+    await drag(side, dx, dy)
+    assert.deepEqual(await panel.boundingBox(), {
+      x: original.x + Math.min(dx,0), y: original.y + Math.min(dy,0),
+      width: original.width + Math.abs(dx), height: original.height + Math.abs(dy)
+    })
+    await drag(side, -dx, -dy)
+    assert.deepEqual(await panel.boundingBox(), original)
+  }
+  await drag('se', 410, 350)
+  assert.equal((await panel.boundingBox()).width,800)
+  assert.equal((await panel.boundingBox()).height,600)
+  await drag('se', -520, -450)
+  assert.equal((await panel.boundingBox()).width,310)
+  assert.equal((await panel.boundingBox()).height,180)
+  await panel.locator('.se').press('ArrowRight')
+  await panel.locator('.se').press('Shift+ArrowDown')
+  await stow.click()
+  await slot.click()
+  assert.deepEqual(await panel.boundingBox(), {...original,width:320,height:181})
+  assert.equal(await field.inputValue(), 'Rome')
+  await focused(field)
   await stow.click()
   await focused(slot)
   assert(await panel.isHidden())
@@ -61,7 +94,7 @@ async function run(browser) {
   await close.click()
   await focused(slot)
   assert.deepEqual(await page.evaluate(() => events.filter(e => e !== 'resize')),
-    ['mount','suspend','resume','dispose'])
+    ['mount','suspend','resume','suspend','resume','dispose'])
   await page.setViewportSize({width:900,height:600})
   await slot.click()
   assert.equal(await field.inputValue(), '')
@@ -79,7 +112,7 @@ async function run(browser) {
   await field.fill('Still usable')
   assert.equal(await field.inputValue(),'Still usable')
   assert.deepEqual(errors,[])
-  console.log(browser.version(), 'PASS all six fixture cases')
+  console.log(browser.version(), 'PASS resize and six fixture cases')
 }
 
 chromium.launch({executablePath:process.env.CHROMIUM})
