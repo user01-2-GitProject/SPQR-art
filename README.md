@@ -42,12 +42,12 @@ direction, not the final Canvas presentation.*
 
 ## 3. Here is where we are
 
-The new house is empty by design. The canvas rooms and admission rules are being
-prepared before any code is copied from the old repository.
+The first [editable fixture](CAN/SOC-sockets/SOC-fixture.html) runs in a browser. See the
+[Canvas manifest](CAN/CAN-MANIFEST.md) for remaining product gates.
 
 ## 4. Here is what you can do
 
-Inspect the prepared rooms, approve their boundaries, then assign one packing
+Start at [NEXT.md](NEXT.md) for the active task. Assign one packing
 ticket at a time. Packing copies files; it never deletes or renovates the source.
 
 ## 5. Don't you ever do this
