@@ -1,7 +1,13 @@
 # SPQR-art agent rules
 
-Read `README.md`, `DOC/SYS-session-handoff-protocol.md`, and the destination
-room card before acting.
+Before acting:
+
+1. Read [README.md](README.md).
+2. Find the current task and topic in [NEXT.md](NEXT.md).
+3. Read the [session protocol](DOC/SYS-session-handoff-protocol.md) and the
+   highest-numbered session for that topic across all worker lanes.
+4. Read the destination room card and manifest.
+5. Work in the assigned room and record the handoff in your own lane.
 
 Temporary scratch lanes:
 
