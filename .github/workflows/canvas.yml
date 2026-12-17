@@ -1,0 +1,18 @@
+name: Canvas socket
+on:
+  pull_request:
+    paths:
+      - 'CAN/SOC-sockets/**'
+      - 'CAN/EVD-evidence/SOC-runtime.cjs'
+      - '.github/workflows/canvas.yml'
+permissions:
+  contents: read
+jobs:
+  fixture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm install --no-save --package-lock=false playwright@1.62.1
+      - run: npx playwright install --with-deps chromium
+      - run: node CAN/EVD-evidence/SOC-runtime.cjs

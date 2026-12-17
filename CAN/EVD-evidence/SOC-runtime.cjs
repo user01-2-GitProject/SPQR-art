@@ -1,0 +1,88 @@
+const { chromium } = require('playwright')
+const assert = require('node:assert/strict')
+const { pathToFileURL } = require('node:url')
+
+async function run(browser) {
+  const page = await browser.newPage({viewport: {width: 1920, height: 900}})
+  page.setDefaultTimeout(3000)
+  const errors = []
+  page.on('pageerror', e => errors.push(e))
+  await page.goto(pathToFileURL(__dirname + '/../SOC-sockets/SOC-fixture.html').href)
+  const slot = page.locator('nav button').first()
+  const panel = page.locator('section').first()
+  const field = page.locator('textarea')
+  const stow = panel.getByText('Stow')
+  const close = panel.getByText('Close')
+  const focused = async el => assert(await el.evaluate(e => e === document.activeElement))
+  async function reachable() {
+    for (const el of [panel, stow, close]) {
+      assert(await el.evaluate(e => {
+        const b = e.getBoundingClientRect()
+        return b.left >= 0 && b.top >= 0 && b.right <= innerWidth && b.bottom <= innerHeight
+      }))
+    }
+    await close.click({trial:true})
+    await stow.click({trial:true})
+  }
+  await page.evaluate(() => {
+    window.events = []
+    const mount = draft.mount
+    draft.mount = body => {
+      events.push('mount')
+      const api = mount(body)
+      for (const name of ['suspend','resume','dispose','resize']) {
+        const fn = api[name]
+        api[name] = arg => { events.push(name); fn(arg) }
+      }
+      return api
+    }
+  })
+  await slot.click()
+  await slot.click()
+  assert.equal(await field.count(), 1)
+  await focused(field)
+  await reachable()
+  await field.fill('Rome')
+  await stow.click()
+  await focused(slot)
+  assert(await panel.isHidden())
+  await page.keyboard.press('Tab')
+  assert(await page.evaluate(() => !document.activeElement.closest('section')))
+  await page.setViewportSize({width:360, height:300})
+  await slot.click()
+  await focused(field)
+  assert.equal(await field.inputValue(), 'Rome')
+  await reachable()
+  await page.evaluate(() => canvas.resize('draft','first',1,1))
+  assert.equal((await panel.boundingBox()).width,310)
+  await page.setViewportSize({width:260,height:160})
+  await page.waitForFunction(() => document.querySelector('section').offsetWidth === 260)
+  await reachable()
+  await close.click()
+  await focused(slot)
+  assert.deepEqual(await page.evaluate(() => events.filter(e => e !== 'resize')),
+    ['mount','suspend','resume','dispose'])
+  await page.setViewportSize({width:900,height:600})
+  await slot.click()
+  assert.equal(await field.inputValue(), '')
+  await page.evaluate(() => {
+    const button = document.createElement('button')
+    button.textContent = 'Broken'
+    document.querySelector('nav').append(button)
+    canvas.connect(button, {...draft, instance:'broken', title:'Broken',
+      mount() { throw Error('intentional') }})
+  })
+  await page.getByText('Broken',{exact:true}).first().click()
+  assert.equal(await page.getByRole('alert').innerText(),'Broken unavailable')
+  await focused(page.getByText('Stow').last())
+  await slot.click()
+  await field.fill('Still usable')
+  assert.equal(await field.inputValue(),'Still usable')
+  assert.deepEqual(errors,[])
+  console.log(browser.version(), 'PASS all six fixture cases')
+}
+
+chromium.launch({executablePath:process.env.CHROMIUM})
+  .then(async browser => {
+    try { await run(browser) } finally { await browser.close() }
+  }).catch(error => { console.error(error); process.exitCode = 1 })
