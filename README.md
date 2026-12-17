@@ -23,12 +23,12 @@ artwork moves and feels. Product media follows `DOC/MED-product-visuals.md`.
 
 ### Early windows proof of concept
 
-[![SPQR Roman workspace with the Praetorium window open](DOC/MEDIA/IMG/IMG-CAN-workspace-windows-poc-01.webp)](DOC/MEDIA/VID/VID-CAN-workspace-windows-poc-01.mp4)
+![The Praetorium grapevine window collapses, revealing the Roman Canvas](DOC/MEDIA/GIF/GIF-CAN-praetorium-collapse-01.gif)
 
-*Click the image for the 101-second proof of concept. It shows staggered window
-strips, full tools opening and resizing, windows collapsing back into their
-slots, and the workspace clearing to its Roman canvas. This is evidence of the
-direction, not the final Canvas presentation.*
+*Early proof of concept showing the Praetorium grapevine window collapsing
+into its strip and revealing the Roman Canvas.*
+
+[Full 101-second MP4 walkthrough](DOC/MEDIA/VID/VID-CAN-workspace-windows-poc-01.mp4)
 
 ## 2. Here is how to read it
 
