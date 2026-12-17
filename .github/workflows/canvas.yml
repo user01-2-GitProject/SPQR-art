@@ -2,6 +2,7 @@ name: Canvas socket
 on:
   pull_request:
     paths:
+      - 'CAN/COM-compositor/**'
       - 'CAN/SOC-sockets/**'
       - 'CAN/EVD-evidence/SOC-runtime.cjs'
       - '.github/workflows/canvas.yml'

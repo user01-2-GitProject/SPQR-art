@@ -1,0 +1,21 @@
+.resize {
+  position:absolute;
+  touch-action:none;
+  user-select:none;
+  min-height:0;
+  padding:0;
+  border:0;
+  border-radius:0;
+}
+.resize:is(.n,.s) { left:16px; right:16px; height:8px }
+.resize:is(.w,.e) { top:16px; bottom:16px; width:8px }
+.resize:is(.nw,.ne,.sw,.se) { width:16px; height:16px }
+.resize:is(.n,.nw,.ne) { top:0 }
+.resize:is(.s,.sw,.se) { bottom:0 }
+.resize:is(.w,.nw,.sw) { left:0 }
+.resize:is(.e,.ne,.se) { right:0 }
+.resize.se {
+  background:repeating-linear-gradient(135deg, transparent 0 3px, #e1bb78 3px 5px) #101b20;
+  clip-path:polygon(100% 0,100% 100%,0 100%);
+}
+.resize.se:focus-visible, .resize.se:hover { background-color:#996b20; clip-path:none; outline-offset:-2px }

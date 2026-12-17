@@ -100,3 +100,16 @@ replacement. The [browser cases](../CAN/EVD-evidence/SOC-fixture-acceptance.md)
 change the viewport while the draft is hidden. This gives the compositor a
 repeatable recovery test. Physical display changes still need desktop evidence.
 [PR #9](https://github.com/user01-2-GitProject/SPQR-art/pull/9)
+
+---
+
+## Entry 004 — Give the window a grip
+
+Jimmy tried Draft and found that resizing the browser was the only way to
+change the window size with a mouse. We moved manual resizing ahead of the
+second adapter. The gold corner marks where to start, and the other seven
+edges and corners work too.
+
+Dragging a left or top edge changes the origin as well as the dimensions.
+The compositor sends both together so the opposite side stays put and the
+draft remains mounted. [PR #11](https://github.com/user01-2-GitProject/SPQR-art/pull/11)
