@@ -5,12 +5,34 @@ lifecycle, focus fallback, failure isolation, and local links.
 
 | Runtime case | Pass condition | Status |
 | --- | --- | --- |
-| Summon twice | One live instance with reachable controls | Pending implementation |
-| Resize on a smaller display | Window controls remain reachable | Pending implementation |
-| Edit, stow, restore | Draft survives, hidden controls leave the tab order, and focus returns to the fixture | Pending implementation |
-| Restore after removing a display | Saved bounds are adjusted onto the remaining display | Pending implementation |
-| Close | Resources are disposed once and keyboard focus returns to the slot | Pending implementation |
-| Fail during mount | The window reports it is unavailable and Canvas remains usable | Pending implementation |
+| Summon twice | One live instance with reachable controls | PASS |
+| Resize on a smaller display | Window controls remain reachable | PASS |
+| Edit, stow, restore | Draft survives, hidden controls leave the tab order, and focus returns to the fixture | PASS |
+| Restore after removing a display | Saved bounds are adjusted onto the remaining display | PASS |
+| Close | Resources are disposed once and keyboard focus returns to the slot | PASS |
+| Fail during mount | The window reports it is unavailable and Canvas remains usable | PASS |
 
 These cases cover the first generic fixture. Final socket acceptance also
 requires a second unrelated fixture as specified in [SOC-room.md](../SOC-sockets/SOC-room.md).
+
+## 2026-12-17 browser receipt
+
+[Chromium run 50181160330](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50181160330)
+passed at `0f80735`. The [runner](SOC-runtime.cjs) checks each row in one
+session. From the repository root run `npm install --no-save --package-lock=false playwright@1.62.1`,
+`npx playwright install chromium`, then `node CAN/EVD-evidence/SOC-runtime.cjs`.
+
+- Two summons mounted once and focused one field.
+- A 1 × 1 request clamped to 310 pixels wide. At 260 × 160 both controls
+  remained inside the viewport and passed actionability checks.
+- Stow returned focus to the slot. Tab skipped the hidden panel. Restore
+  focused the field containing “Rome”.
+- Shrinking 1920 × 900 to 360 × 300 while hidden brought the entire
+  panel back into view. This simulates monitor loss at the viewport boundary.
+- Close disposed once, focused the slot and allowed a fresh blank draft.
+- A throwing mount produced an alert and focused Stow. The original draft
+  remained editable with no uncaught page errors.
+
+Local Chromium startup failed on sandbox socket permissions. A local jsdom
+smoke test covered lifecycle and style changes. GitHub Actions supplied
+the browser geometry and keyboard evidence. Physical monitors remain untested.

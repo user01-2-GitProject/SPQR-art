@@ -1,6 +1,6 @@
 # First Canvas fixture socket
 
-Status: DONE for contract review. Runtime verification is pending.
+Status: First fixture passed six browser cases. Second adapter pending.
 
 The Canvas owns window identity, bounds, focus, and visibility. The fixture
 owns its content and working state. A fixture adapter declares a stable
@@ -21,3 +21,21 @@ exists in memory for one mounted instance. Closing ends that lifetime.
 The fixture receives bounds and lifecycle events through the socket.
 
 Acceptance cases are in [SOC-fixture-acceptance.md](../EVD-evidence/SOC-fixture-acceptance.md).
+
+## Running the trial
+
+Open [SOC-fixture.html](SOC-fixture.html) directly and select Draft. Type,
+stow, resize the browser and reopen Draft. Close ends the draft.
+
+[SOC-host.js](SOC-host.js) binds a button with `connect(slot, adapter)`.
+[SOC-draft.js](SOC-draft.js) supplies the string pair `component` and
+`instance`, a title and three [width, height] pairs in CSS pixels.
+Synchronous `mount(body)` returns an optional focus target and required
+resize, suspend, resume and dispose callbacks. Mount may throw. The host
+replaces partial content with an alert and leaves Stow and Close available.
+Adapters own cleanup of external allocations made before a thrown mount.
+
+The host's `resize(component, instance, width, height)` and viewport changes
+deliver {x, y, width, height}. The viewport takes precedence over minima.
+This trial uses browser coordinates. Drag handles, persistent layout and
+physical monitor discovery belong to the compositor.

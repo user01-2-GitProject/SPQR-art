@@ -85,3 +85,18 @@ any files still there. [PR #7](https://github.com/user01-2-GitProject/SPQR-art/p
 The next onboarding trial can start with only the repo. Check whether the
 agent finds the first Canvas fixture, its acceptance cases, and its handoff
 lane before editing.
+
+---
+
+## Entry 003 — Keep the draft alive while the window is away
+
+The first [socket trial](../CAN/SOC-sockets/SOC-fixture.html) separates
+window lifetime from visibility. Stow keeps the field mounted and puts focus
+back on its slot. Restore checks the available space again before returning
+focus. Close ends the instance, so summoning the same identity starts fresh.
+
+A window centered on a 1920-pixel surface can be entirely outside a 360-pixel
+replacement. The [browser cases](../CAN/EVD-evidence/SOC-fixture-acceptance.md)
+change the viewport while the draft is hidden. This gives the compositor a
+repeatable recovery test. Physical display changes still need desktop evidence.
+[PR #9](https://github.com/user01-2-GitProject/SPQR-art/pull/9)

@@ -1,0 +1,77 @@
+function createCanvas(root) {
+  const live = new Map()
+  const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
+
+  function connect(slot, adapter) {
+    const key = JSON.stringify([adapter.component, adapter.instance])
+    slot.onclick = () => {
+      if (live.has(key)) return live.get(key).show()
+      const panel = document.createElement('section')
+      panel.setAttribute('aria-label', adapter.title)
+      panel.innerHTML = `<header><strong></strong>
+        <button>Stow</button><button>Close</button></header><article></article>`
+      panel.querySelector('strong').textContent = adapter.title
+      const [stow, close] = panel.querySelectorAll('button')
+      const body = panel.querySelector('article')
+      root.append(panel)
+      let fixture, last
+      let [width, height] = adapter.preferred
+      let x = (innerWidth - width) / 2
+      let y = 56
+
+      function resize(w = width, h = height) {
+        width = clamp(w, adapter.min[0], Math.min(innerWidth, adapter.max[0]))
+        height = clamp(h, adapter.min[1], Math.min(innerHeight, adapter.max[1]))
+        x = clamp(x, 0, innerWidth - width)
+        y = clamp(y, 0, innerHeight - height)
+        Object.assign(panel.style, {
+          left: x + 'px', top: y + 'px', width: width + 'px', height: height + 'px'
+        })
+        fixture?.resize({x, y, width, height})
+      }
+
+      function show() {
+        if (panel.hidden) {
+          panel.hidden = false
+          resize()
+          fixture?.resume()
+        }
+        root.append(panel)
+        if (body.contains(last)) last.focus()
+        if (!body.contains(document.activeElement)) stow.focus()
+      }
+
+      stow.onclick = () => {
+        panel.hidden = true
+        fixture?.suspend()
+        slot.focus()
+      }
+      close.onclick = () => {
+        if (!live.delete(key)) return
+        panel.remove()
+        slot.focus()
+        fixture?.dispose()
+      }
+      body.addEventListener("focusin", event => { last = event.target })
+      live.set(key, {show, resize, panel})
+      try {
+        fixture = adapter.mount(body)
+        last = fixture.target
+      } catch {
+        const alert = document.createElement('div')
+        alert.role = 'alert'
+        alert.textContent = adapter.title + ' unavailable'
+        body.replaceChildren(alert)
+      }
+      resize()
+      show()
+    }
+  }
+
+  window.addEventListener('resize', () => {
+    for (const view of live.values()) if (!view.panel.hidden) view.resize()
+  })
+  return {connect, resize(component, instance, width, height) {
+    live.get(JSON.stringify([component, instance]))?.resize(width, height)
+  }}
+}
