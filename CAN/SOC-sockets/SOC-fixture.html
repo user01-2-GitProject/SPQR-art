@@ -18,15 +18,20 @@
   header strong::before { content:"⠿"; color:#e1bb78; margin-right:6px }
   article { min-height:0; overflow:auto }
   textarea { display:block; box-sizing:border-box; width:100%; height:100%; resize:none }
+  .counter { text-align:center }
+  .counter output { display:block; color:#e1bb78; font-variant-numeric:tabular-nums }
+  .counter button { min-width:44px }
 </style>
-<nav aria-label="Canvas slots"><button>Draft</button></nav>
+<nav aria-label="Canvas slots"><button>Draft</button><button id="counter-slot">Counter</button></nav>
 <main></main>
 <script src="../COM-compositor/COM-resize.js"></script>
 <script src="../COM-compositor/COM-move.js"></script>
 <script src="SOC-host.js"></script>
 <script src="SOC-draft.js"></script>
+<script src="SOC-counter.js"></script>
 <script>
   const canvas = createCanvas(document.querySelector('main'))
   canvas.connect(document.querySelector('nav button'), draft)
+  canvas.connect(document.querySelector("#counter-slot"), counter)
 </script>
 </html>
