@@ -20,7 +20,7 @@ function createCanvas(root) {
       let x = (innerWidth - width) / 2
       let y = 56
 
-      function resize(w = width, h = height, left = x, top = y) {
+      function applyBounds(w = width, h = height, left = x, top = y) {
         width = clamp(w, adapter.min[0], Math.min(innerWidth, adapter.max[0]))
         height = clamp(h, adapter.min[1], Math.min(innerHeight, adapter.max[1]))
         x = clamp(left, 0, innerWidth - width)
@@ -31,6 +31,8 @@ function createCanvas(root) {
         fixture?.resize({x, y, width, height})
       }
 
+      const snap = createSnap(panel, adapter, slot, applyBounds)
+      const resize = snap.resize
       function show() {
         if (panel.hidden) {
           panel.hidden = false
@@ -43,18 +45,20 @@ function createCanvas(root) {
       }
 
       stow.onclick = () => {
+        snap.clear()
         panel.hidden = true
         fixture?.suspend()
         slot.focus()
       }
       close.onclick = () => {
         if (!live.delete(key)) return
+        snap.clear()
         panel.remove()
         slot.focus()
         fixture?.dispose()
       }
       body.addEventListener("focusin", event => { last = event.target })
-      installMove(panel.querySelector("strong"), (left, top) => resize(width, height, left, top))
+      installMove(panel.querySelector("strong"), snap, (left, top) => resize(width, height, left, top))
       installResize(panel, adapter, resize)
       live.set(key, {show, resize, panel})
       try {

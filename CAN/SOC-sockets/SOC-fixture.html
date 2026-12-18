@@ -21,12 +21,14 @@
   .counter { text-align:center }
   .counter output { display:block; color:#e1bb78; font-variant-numeric:tabular-nums }
   .counter button { min-width:44px }
+  .snap-preview { position:fixed; pointer-events:none; z-index:2147483647; box-sizing:border-box; border:2px dashed #e1bb78; background:#e1bb7820 }
 </style>
 <nav aria-label="Canvas slots"><button>Draft</button><button id="counter-slot">Counter</button></nav>
 <main></main>
 <script src="../COM-compositor/COM-resize.js"></script>
 <script src="../COM-compositor/COM-move.js"></script>
 <script src="../COM-compositor/COM-stack.js"></script>
+<script src="../COM-compositor/COM-snap.js"></script>
 <script src="SOC-host.js"></script>
 <script src="SOC-draft.js"></script>
 <script src="SOC-counter.js"></script>
