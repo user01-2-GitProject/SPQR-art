@@ -125,3 +125,15 @@ and the two window buttons available for Stow and Close.
 The compositor tracks where the pointer grabbed the frame. The host applies
 the same bounds check during movement and restore, so a smaller viewport can
 recover a window placed at the far edge. [PR #12](https://github.com/user01-2-GitProject/SPQR-art/pull/12)
+
+---
+
+## Entry 006 — Test a second kind of state
+
+Draft keeps text in a field. Counter keeps a number in its adapter and
+renders the result. Giving them the same instance name tests whether the
+Canvas uses the full identity pair. Each window must keep its own position,
+size, focus target and content as the other changes.
+
+We kept the host unchanged and exercised replacement at the slot after close.
+[PR #13](https://github.com/user01-2-GitProject/SPQR-art/pull/13)
