@@ -26,3 +26,15 @@ and keeps the opposite edge fixed. The host receives the new origin and size
 together, then sends one bounds update to the adapter. The viewport takes
 priority over the declared minimum on small screens. Stow retains the live
 bounds. Close or reload starts a new window at the preferred size.
+
+## Moving a window
+
+Drag the dotted grip or title text to move a window. Tab to the title and
+use arrow keys for 10-pixel steps or Shift + arrows for one pixel. The
+text field keeps its usual cursor keys. Stow and Close have separate targets.
+
+[Movement](COM-move.js) captures the active pointer and tracks its offset
+from the window origin. Release, cancellation or loss of capture ends the
+drag. The host clamps the entire rectangle to the visible viewport. Stow
+keeps the position in memory. Restore rechecks available space. Closing or
+reloading discards the position along with the draft.
