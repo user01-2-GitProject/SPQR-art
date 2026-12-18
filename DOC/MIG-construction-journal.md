@@ -148,3 +148,14 @@ We now change the visual order while leaving the controls in mount order.
 The browser test checks which window owns a point in the overlap and
 whether the selected draft text survives dragging the frame.
 [PR #14](https://github.com/user01-2-GitProject/SPQR-art/pull/14)
+
+---
+
+## Entry 008 — Remember the edge and the free rectangle
+
+Snapping has two separate promises. A right-hand window should stay on the
+right when the display changes. Pulling it away should recover the size the
+person chose before snapping. The compositor retains the edge and the last
+free rectangle independently. Preview and release share the same calculation
+so a fixture's size limits are visible before the user lets go.
+[PR #15](https://github.com/user01-2-GitProject/SPQR-art/pull/15)

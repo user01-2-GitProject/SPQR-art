@@ -100,3 +100,21 @@ queried the browser hit target at (450, 150) inside both windows.
 A local jsdom smoke test alternated pointer and focus events for 100 cycles.
 The two ranks stayed at 1 and 2 and the first mounted window stayed first
 in the DOM. Physical touch and pen input remain unverified.
+
+## 2026-12-18 edge snapping
+
+[Chromium run 50236315773](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50236315773)
+passed at `9427a36` with the existing runner. Edge drops now snap, replacing
+the earlier free-movement corner expectations.
+
+| Action | Observed result |
+| --- | --- |
+| Drop Draft at opposite corners of 1920 × 900 | Left and right snapped at x=0 and 1120, capped at 800 × 600 |
+| Escape after switching sides | Original 320 × 181 rectangle restored |
+| Ctrl + Up then Down | 800 × 424 at y=52 then 476 |
+| Drag away | Free size returned at (600, 200) |
+| Stow right, restore at 360 × 300 | 310 × 248 at (50, 52), draft and focus retained |
+| Snap Counter right at 900 × 600 and press Escape | 450 × 400 at (450, 52), then previous bounds |
+
+Local simulated geometry also passed all four keyboard directions and restore.
+The browser suite checks preview removal. Visual feel and physical touch remain unreviewed.

@@ -50,3 +50,18 @@ forward again.
 preserves the relative order of the others and assigns consecutive ranks.
 DOM order stays fixed so Tab follows mount order and a drag can continue
 through a change in stacking.
+
+## Edge snapping
+
+Drag the title until the pointer is within 16 CSS pixels of an edge.
+The dashed gold outline previews the target. Release to snap. Left and
+right win at corners. Drag away to regain the previous size under the
+pointer. With the title focused, Ctrl + arrow snaps and Escape restores
+the last free rectangle. Ordinary arrow movement or manual sizing makes
+the current rectangle free again.
+
+[Snap geometry](COM-snap.js) targets half the available area along the
+chosen axis. It keeps the slot row clear when space permits and respects
+each adapter's limits. Two halves can overlap on narrow displays or leave
+a gap on wide ones. A snapped window remembers the edge through stow and
+recomputes its bounds on restore or viewport change. Reload clears the layout.
