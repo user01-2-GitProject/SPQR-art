@@ -53,6 +53,7 @@ function createCanvas(root) {
         fixture?.dispose()
       }
       body.addEventListener("focusin", event => { last = event.target })
+      installMove(panel.querySelector("strong"), (left, top) => resize(width, height, left, top))
       installResize(panel, adapter, resize)
       live.set(key, {show, resize, panel})
       try {

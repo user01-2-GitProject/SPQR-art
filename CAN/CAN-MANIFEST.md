@@ -8,7 +8,7 @@ the full product acceptance gate. Worker scratch material belongs in `MOVE/`.
 | Folder | Present | Missing | State |
 | --- | --- | --- | --- |
 | `SUR-surface/` | Surface room card | Viewport implementation and tests | Prepared |
-| `COM-compositor/` | [Manual sizing](COM-compositor/COM-room.md) | Moving, stacking, snapping, saved layout and recovery | Partial |
+| `COM-compositor/` | [Manual sizing and movement](COM-compositor/COM-room.md) | Stacking, snapping, saved layout and recovery | Partial |
 | `SOC-sockets/` | [First fixture contract](SOC-sockets/SOC-fixture-contract.md) | Second adapter, compatibility and capability checks | First adapter verified |
 | `ART-visuals/` | Art acceptance criteria | Approved empty scene and provenance | Prepared |
 | `MOT-motion/` | Motion card and proof-of-life specification | Playback and interaction implementation | Prepared |

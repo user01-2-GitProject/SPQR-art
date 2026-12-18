@@ -52,3 +52,19 @@ passed at `09fd439` with the same runner and installation steps above.
 
 The local DOM check simulated geometry and capture. Chromium exercised mouse
 input and keyboard navigation. Physical touchscreen behavior remains untested.
+
+## 2026-12-17 window movement
+
+[Chromium run 50222714264](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50222714264)
+passed at `cd504f5`. Use the same runner and setup above.
+
+| Check | Observed result |
+| --- | --- |
+| Drag the 320 × 181 window across a 1920 × 900 viewport | Origin stopped at (0, 0) and (1600, 719) with both controls reachable |
+| Grab 21 pixels from the origin and release at (621, 221) | Origin remained at (600, 200) after moving the mouse away |
+| Left then Shift + Down on the title | Origin moved to (590, 201) |
+| Left in the field, then stow and restore | Same rectangle, “Rome” intact and field focused |
+| Shrink while hidden, resize and lifecycle regression suite | Passed |
+
+A local DOM check simulated cancellation with mocked geometry and capture.
+Physical touch and pen input remain unverified.

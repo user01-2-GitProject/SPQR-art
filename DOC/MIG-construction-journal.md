@@ -113,3 +113,15 @@ edges and corners work too.
 Dragging a left or top edge changes the origin as well as the dimensions.
 The compositor sends both together so the opposite side stays put and the
 draft remains mounted. [PR #11](https://github.com/user01-2-GitProject/SPQR-art/pull/11)
+
+---
+
+## Entry 005 — Move the frame without taking over the draft
+
+The dotted title grip now moves Draft. The corner grip still resizes it.
+Keeping movement on the title leaves the field available for selecting text
+and the two window buttons available for Stow and Close.
+
+The compositor tracks where the pointer grabbed the frame. The host applies
+the same bounds check during movement and restore, so a smaller viewport can
+recover a window placed at the far edge. [PR #12](https://github.com/user01-2-GitProject/SPQR-art/pull/12)

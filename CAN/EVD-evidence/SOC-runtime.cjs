@@ -71,9 +71,33 @@ async function run(browser) {
   assert.equal((await panel.boundingBox()).height,180)
   await panel.locator('.se').press('ArrowRight')
   await panel.locator('.se').press('Shift+ArrowDown')
+  const title = panel.locator('header strong')
+  async function moveTitle(x, y) {
+    const b = await title.boundingBox()
+    await page.mouse.move(b.x + 12, b.y + 12)
+    await page.mouse.down()
+    await page.mouse.move(x, y, {steps:5})
+    await page.mouse.up()
+  }
+  const sized = {...original, width:320, height:181}
+  assert.deepEqual(await panel.boundingBox(), sized)
+  await moveTitle(1, 1)
+  assert.deepEqual(await panel.boundingBox(), {...sized, x:0, y:0})
+  await moveTitle(1919, 899)
+  assert.deepEqual(await panel.boundingBox(), {...sized, x:1600, y:719})
+  await reachable()
+  await moveTitle(621, 221)
+  await page.mouse.move(800, 500)
+  assert.deepEqual(await panel.boundingBox(), {...sized, x:600, y:200})
+  await title.press('ArrowLeft')
+  await title.press('Shift+ArrowDown')
+  const moved = {...sized, x:590, y:201}
+  assert.deepEqual(await panel.boundingBox(), moved)
+  await field.press('ArrowLeft')
+  assert.deepEqual(await panel.boundingBox(), moved)
   await stow.click()
   await slot.click()
-  assert.deepEqual(await panel.boundingBox(), {...original,width:320,height:181})
+  assert.deepEqual(await panel.boundingBox(), moved)
   assert.equal(await field.inputValue(), 'Rome')
   await focused(field)
   await stow.click()
@@ -112,7 +136,7 @@ async function run(browser) {
   await field.fill('Still usable')
   assert.equal(await field.inputValue(),'Still usable')
   assert.deepEqual(errors,[])
-  console.log(browser.version(), 'PASS resize and six fixture cases')
+  console.log(browser.version(), 'PASS move, resize and six fixture cases')
 }
 
 chromium.launch({executablePath:process.env.CHROMIUM})
