@@ -38,3 +38,15 @@ from the window origin. Release, cancellation or loss of capture ends the
 drag. The host clamps the entire rectangle to the visible viewport. Stow
 keeps the position in memory. Restore rechecks available space. Closing or
 reloading discards the position along with the draft.
+
+## Stacking
+
+Open Draft, then Counter. Press an exposed area of Draft to raise it, or
+Tab into the covered window. Selecting a slot also raises its window.
+Stowing the front window reveals the one underneath. Restore brings it
+forward again.
+
+[Stacking](COM-stack.js) ranks visible windows by CSS z-index. Each raise
+preserves the relative order of the others and assigns consecutive ranks.
+DOM order stays fixed so Tab follows mount order and a drag can continue
+through a change in stacking.
