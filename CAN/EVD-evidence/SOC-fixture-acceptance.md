@@ -82,4 +82,21 @@ passed for focus, independent content, disposal and slot replacement.
 | Close one window | The other retained its count or draft in both directions. |
 | Reconnect the closed Counter slot to Draft and back | Fresh blank field, then fresh zero count. No changes to SOC-host.js. |
 
-Selecting a slot raises its window. Automatic stacking on interaction is the next trial.
+This trial raised windows through their slots. See the stacking trial below for direct interaction.
+
+## 2026-12-18 stacking
+
+[Chromium run 50233312042](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50233312042)
+passed at `4d440c5` using the existing runner. At 900 × 600 the test
+queried the browser hit target at (450, 150) inside both windows.
+
+| Action | Observed result |
+| --- | --- |
+| Click the exposed Draft field | Draft took focus and covered Counter |
+| Tab through the resize grip to the Counter title | Counter came forward |
+| Grab the exposed Draft title and drag 30 pixels right and 20 down | Draft came forward on press, moved to (240, 76) and retained selection [0, 11] |
+| Stow and restore Counter | Draft surfaced, then Counter returned with count 2 and the same bounds |
+
+A local jsdom smoke test alternated pointer and focus events for 100 cycles.
+The two ranks stayed at 1 and 2 and the first mounted window stayed first
+in the DOM. Physical touch and pen input remain unverified.

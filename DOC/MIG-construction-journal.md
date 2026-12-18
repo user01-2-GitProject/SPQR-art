@@ -137,3 +137,14 @@ size, focus target and content as the other changes.
 
 We kept the host unchanged and exercised replacement at the slot after close.
 [PR #13](https://github.com/user01-2-GitProject/SPQR-art/pull/13)
+
+---
+
+## Entry 007 — Keep keyboard order stable as windows overlap
+
+Draft can cover Counter completely. A person using Tab needs to reach
+Counter without guessing how many times the windows have traded places.
+We now change the visual order while leaving the controls in mount order.
+The browser test checks which window owns a point in the overlap and
+whether the selected draft text survives dragging the frame.
+[PR #14](https://github.com/user01-2-GitProject/SPQR-art/pull/14)
