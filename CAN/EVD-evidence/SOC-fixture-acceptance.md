@@ -12,8 +12,8 @@ lifecycle, focus fallback, failure isolation, and local links.
 | Close | Resources are disposed once and keyboard focus returns to the slot | PASS |
 | Fail during mount | The window reports it is unavailable and Canvas remains usable | PASS |
 
-These cases cover the first generic fixture. Final socket acceptance also
-requires a second unrelated fixture as specified in [SOC-room.md](../SOC-sockets/SOC-room.md).
+These cases cover the first generic fixture. The two-window test below
+tests a second unrelated fixture as specified in [SOC-room.md](../SOC-sockets/SOC-room.md).
 
 ## 2026-12-17 browser receipt
 
@@ -68,3 +68,18 @@ passed at `cd504f5`. Use the same runner and setup above.
 
 A local DOM check simulated cancellation with mocked geometry and capture.
 Physical touch and pen input remain unverified.
+
+## 2026-12-17 two-window acceptance
+
+[Chromium run 50226653880](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50226653880)
+passed at `e11c503` using the runner above. A local DOM smoke test also
+passed for focus, independent content, disposal and slot replacement.
+
+| Check | Observed result |
+| --- | --- |
+| Move and resize Counter with both mounted | Counter reached (290, 56) at 340 × 230. Draft bounds stayed unchanged. |
+| Stow Counter, move and resize Draft, then restore both | Draft retained “Independent” and its new bounds. Counter retained 2 and its bounds. Each recovered focus. |
+| Close one window | The other retained its count or draft in both directions. |
+| Reconnect the closed Counter slot to Draft and back | Fresh blank field, then fresh zero count. No changes to SOC-host.js. |
+
+Selecting a slot raises its window. Automatic stacking on interaction is the next trial.

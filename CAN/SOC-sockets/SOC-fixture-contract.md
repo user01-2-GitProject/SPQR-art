@@ -1,6 +1,6 @@
 # First Canvas fixture socket
 
-Status: First fixture passed six browser cases. Second adapter pending.
+Status: First fixture passed six browser cases. Counter and slot replacement passed browser verification.
 
 The Canvas owns window identity, bounds, focus, and visibility. The fixture
 owns its content and working state. A fixture adapter declares a stable
@@ -39,3 +39,15 @@ The host's `resize(component, instance, width, height)` and viewport changes
 deliver {x, y, width, height}. The viewport takes precedence over minima.
 This trial uses browser coordinates and [manual sizing and movement](../COM-compositor/COM-room.md). Persistent layout and
 physical monitor discovery belong to the compositor.
+
+## Two windows
+
+Open Draft and Counter from the top row. Drag one title aside to see both.
+The [Counter adapter](SOC-counter.js) stores an integer in its mounted closure.
+Plus and minus adjust it and Reset returns it to zero. Stow keeps the count.
+Close releases it. Both adapters use instance `first`, with different component
+IDs. Selecting a slot brings its window forward.
+
+To replace a fixture, close its live instance first and call
+`canvas.connect(slot, replacement)` on the same button. The test swaps
+Counter for Draft and back. Rebinding a live instance is outside this contract.

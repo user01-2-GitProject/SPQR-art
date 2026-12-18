@@ -1,6 +1,6 @@
 # CAN manifest
 
-Structural task: DONE; merged. Product implementation: first socket trial verified, Canvas incomplete.
+Structural task: DONE; merged. Product implementation: two fixtures verified, Canvas incomplete.
 
 `CAN/` is the sole current Canvas room. Read [CAN-room.md](CAN-room.md) for
 the full product acceptance gate. Worker scratch material belongs in `MOVE/`.
@@ -9,7 +9,7 @@ the full product acceptance gate. Worker scratch material belongs in `MOVE/`.
 | --- | --- | --- | --- |
 | `SUR-surface/` | Surface room card | Viewport implementation and tests | Prepared |
 | `COM-compositor/` | [Manual sizing and movement](COM-compositor/COM-room.md) | Stacking, snapping, saved layout and recovery | Partial |
-| `SOC-sockets/` | [First fixture contract](SOC-sockets/SOC-fixture-contract.md) | Second adapter, compatibility and capability checks | First adapter verified |
+| `SOC-sockets/` | [First fixture contract](SOC-sockets/SOC-fixture-contract.md) | Compatibility and capability checks | Draft and Counter verified |
 | `ART-visuals/` | Art acceptance criteria | Approved empty scene and provenance | Prepared |
 | `MOT-motion/` | Motion card and proof-of-life specification | Playback and interaction implementation | Prepared |
 | `EVD-evidence/` | Structural receipt and [fixture cases](EVD-evidence/SOC-fixture-acceptance.md) | Full Canvas views and performance | Partial |
