@@ -14,6 +14,7 @@ function createCanvas(root) {
       const [stow, close] = panel.querySelectorAll('button')
       const body = panel.querySelector('article')
       root.append(panel)
+      const raise = installStacking(panel, live)
       let fixture, last
       let [width, height] = adapter.preferred
       let x = (innerWidth - width) / 2
@@ -36,7 +37,7 @@ function createCanvas(root) {
           resize()
           fixture?.resume()
         }
-        root.append(panel)
+        raise()
         if (body.contains(last)) last.focus()
         if (!body.contains(document.activeElement)) stow.focus()
       }
