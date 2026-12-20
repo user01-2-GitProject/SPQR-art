@@ -15,17 +15,17 @@ function createSnap(panel, adapter, slot, apply) {
   function snap(side, original = panel.getBoundingClientRect()) {
     saved ??= {left: original.left, top: original.top, width: original.width, height: original.height}
     edge = side
-    apply(...bounds(side))
+    apply(...bounds(side), true)
   }
   function state() {
     return {edge: edge ?? null, free: saved ?? null}
   }
   function restoreSaved({edge: side, free: rect}) {
     free()
-    if (!side) return apply(rect.width, rect.height, rect.left, rect.top)
+    if (!side) return apply(rect.width, rect.height, rect.left, rect.top, false)
     edge = side
     saved = rect
-    apply(...bounds(side))
+    apply(...bounds(side), false)
   }
   function free() {
     edge = saved = undefined
@@ -34,7 +34,7 @@ function createSnap(panel, adapter, slot, apply) {
     if (!edge) return
     const {width, height, left, top} = saved
     free()
-    apply(width, height, left, top)
+    apply(width, height, left, top, true)
   }
   function clear() {
     preview?.remove()
@@ -56,8 +56,8 @@ function createSnap(panel, adapter, slot, apply) {
   return {snap, restore, hint, clear, state, restoreSaved,
     resize(...args) {
       if (!args.length && edge) return apply(...bounds(edge))
-      if (args.length) free()
-      apply(...args)
+      if (args.length) { free(); return apply(...args, true) }
+      apply()
     }
   }
 }

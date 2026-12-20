@@ -136,3 +136,17 @@ passed at `6c1453d` with the existing runner.
 
 The local jsdom smoke test also passed with simulated geometry for the same
 cases. Physical monitors and touch remain untested.
+
+## 2026-12-20 saved layout tightening
+
+[Chromium run 50682363289](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50682363289)
+passed at `e2af0f9` with the existing runner.
+
+| Check | Observed result |
+| --- | --- |
+| Free window at 490 × 320 opened on a 360 × 300 screen | Clamped to 360 × 300 at (0, 0) |
+| Same window reopened at 900 × 600 | Saved 490 × 320 at (200, 56) returned |
+| Earlier saved layout and fixture cases | All passed with no page errors |
+
+Local simulated checks also passed for the clamped restore, a missing storage
+object and a blocked storage lookup.
