@@ -159,3 +159,17 @@ person chose before snapping. The compositor retains the edge and the last
 free rectangle independently. Preview and release share the same calculation
 so a fixture's size limits are visible before the user lets go.
 [PR #15](https://github.com/user01-2-GitProject/SPQR-art/pull/15)
+
+---
+
+## Entry 009 — Save the window, not the words
+
+A window that moves back to its old place after a reload is useful. Draft text
+that survives a reload is a different promise, and this trial does not make it.
+The compositor now saves only geometry, keyed by component and instance, and
+ignores any stored value that is not a valid rectangle or edge.
+
+A snapped window is stored as an edge, so a smaller display recomputes it.
+A free window is stored as a rectangle and clamped back into view. Stowed
+windows keep their entry. Close deletes it, because Close ends the instance.
+
