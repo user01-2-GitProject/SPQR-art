@@ -121,17 +121,18 @@ The browser suite checks preview removal. Visual feel and physical touch remain 
 
 ## 2026-12-19 saved layout
 
-No browser run is recorded yet. The local jsdom smoke test passed with
-simulated geometry for:
-- keyboard move and resize, then a fresh page with the same storage: same bounds
-  and an empty draft field;
-- snapped right edge restored and recomputed at 360 × 300 as 310 × 248 at
-  (50, 52);
-- ordinary arrow movement freeing a restored edge;
-- bad JSON, an empty store and a bad edge or rectangle: preferred bounds, no
-  thrown error;
-- Close removing that window's entry.
+[Chromium run 50580588045](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50580588045)
+passed at `6c1453d` with the existing runner.
 
-The [runtime cases](SOC-runtime.cjs) now check reload, invalid saved data,
-smaller viewports and snapped versus free positions in Chromium. A receipt
-follows when the workflow run completes.
+| Check | Observed result |
+| --- | --- |
+| Move left and resize right at 900 × 600, reload, open Draft | 490 × 320 at (200, 56), empty draft field |
+| Snap right, reload at 900 × 600 | 450 × 548 at (450, 52) |
+| Reload the same edge at 360 × 300 | 310 × 248 at (50, 52), controls reachable |
+| Escape on the restored edge at 900 × 600 | Saved free rectangle at (200, 56), 490 × 320 |
+| Bad JSON, empty store, bad edge or rectangle | Preferred 480 × 320 at (210, 56) |
+| Close Draft, open Counter, reload | Draft at preferred bounds, Counter at its saved bounds |
+| Original cases | All passed with no page errors |
+
+The local jsdom smoke test also passed with simulated geometry for the same
+cases. Physical monitors and touch remain untested.
