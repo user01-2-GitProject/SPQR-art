@@ -1,6 +1,6 @@
 function createCanvas(root) {
   const live = new Map()
-  const store = createLayoutStore(localStorage, 'spqr.canvas.layout.v1')
+  const store = createLayoutStore((() => { try { return localStorage } catch { return null } })(), 'spqr.canvas.layout.v1')
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
 
   function connect(slot, adapter) {
@@ -21,7 +21,7 @@ function createCanvas(root) {
       let x = (innerWidth - width) / 2
       let y = 56
 
-      function applyBounds(w = width, h = height, left = x, top = y) {
+      function applyBounds(w = width, h = height, left = x, top = y, persist = false) {
         width = clamp(w, adapter.min[0], Math.min(innerWidth, adapter.max[0]))
         height = clamp(h, adapter.min[1], Math.min(innerHeight, adapter.max[1]))
         x = clamp(left, 0, innerWidth - width)
@@ -30,6 +30,7 @@ function createCanvas(root) {
           left: x + 'px', top: y + 'px', width: width + 'px', height: height + 'px'
         })
         fixture?.resize({x, y, width, height})
+        if (!persist) return
         const {edge, free} = snap.state()
         store.save(key, edge && free ? {edge, free} : {edge: null, free: {left: x, top: y, width, height}})
       }

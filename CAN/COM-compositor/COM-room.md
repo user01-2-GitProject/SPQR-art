@@ -72,9 +72,10 @@ recomputes its bounds on restore or viewport change.
 
 Opening a window again, or reloading the page and opening it, returns the
 position and size it had. A snapped window returns its edge and is recomputed
-for the current viewport. A free window is clamped back into view. Stowed
-windows keep their saved geometry. Close removes it, so the next open starts
-at the preferred size.
+for the current viewport. A free window is clamped back into view without
+overwriting its saved rectangle. Only user actions save. Stowed windows keep
+their saved geometry. Close removes it, so the next open starts at the preferred
+size.
 
 [Layout storage](COM-store.js) keeps one versioned entry per component and
 instance pair in browser storage: the free rectangle and, when snapped, the

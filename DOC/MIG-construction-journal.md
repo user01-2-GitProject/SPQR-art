@@ -173,3 +173,18 @@ A snapped window is stored as an edge, so a smaller display recomputes it.
 A free window is stored as a rectangle and clamped back into view. Stowed
 windows keep their entry. Close deletes it, because Close ends the instance.
 
+---
+
+## Entry 010 — Save on purpose
+
+Saving during restore looked harmless and cost two things. A free window opened
+on a small screen saved its clamped size, so the original was lost. Every
+pointer move also wrote to storage. Now the host saves only on user actions:
+move, resize, snap, release and Escape. Restore and viewport changes still fit
+the window to the screen without changing the saved rectangle.
+
+Storage access also sits inside a guard now. A browser that blocks storage
+returns no layout instead of stopping the Canvas from starting. Stored data
+remains numbers and one of four edge names, so tampered storage can only move
+a window on its own browser.
+
