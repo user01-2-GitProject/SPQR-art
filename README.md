@@ -36,7 +36,7 @@ into its strip and revealing the Roman Canvas.*
 - Subfolders name their responsibility: `SUR-surface`, `COM-compositor`,
   `SOC-sockets`, `ART-visuals`, `MOT-motion`, and `EVD-evidence`.
 - Files begin with their room or responsibility code, followed by their purpose.
-- Worker lanes belong under `MOVE/` only: `I-CODEX`, `II-OPENCODE`, `III-HERMES`.
+- Worker lanes belong under `MOVE/` only: `I-CODEX`, `II-OPENCODE`, `III-HERMES`, `IV-FREEBUFF`.
 - Every folder begins with a small room card. A room card alone means the room
   is prepared but not started.
 

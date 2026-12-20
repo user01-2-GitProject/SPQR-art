@@ -20,6 +20,7 @@ Temporary scratch lanes:
 - `MOVE/I-CODEX/`
 - `MOVE/II-OPENCODE/`
 - `MOVE/III-HERMES/`
+- `MOVE/IV-FREEBUFF/`
 
 Agent names belong only in `MOVE/`, session records, and Git history. They do
 not belong in permanent product folder or product file names.

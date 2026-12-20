@@ -37,8 +37,10 @@ Adapters own cleanup of external allocations made before a thrown mount.
 
 The host's `resize(component, instance, width, height)` and viewport changes
 deliver {x, y, width, height}. The viewport takes precedence over minima.
-This trial uses browser coordinates and [manual sizing and movement](../COM-compositor/COM-room.md). Persistent layout and
-physical monitor discovery belong to the compositor.
+This trial uses browser coordinates and [manual sizing and movement](../COM-compositor/COM-room.md).
+The compositor saves each window's geometry in browser storage and recovers it
+on the next open or reload; Close clears it. Only geometry is saved. Physical
+monitor discovery remains outside this trial.
 
 ## Two windows
 

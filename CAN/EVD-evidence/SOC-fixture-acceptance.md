@@ -118,3 +118,21 @@ the earlier free-movement corner expectations.
 
 Local simulated geometry also passed all four keyboard directions and restore.
 The browser suite checks preview removal. Visual feel and physical touch remain unreviewed.
+
+## 2026-12-19 saved layout
+
+[Chromium run 50580588045](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/50580588045)
+passed at `6c1453d` with the existing runner.
+
+| Check | Observed result |
+| --- | --- |
+| Move left and resize right at 900 × 600, reload, open Draft | 490 × 320 at (200, 56), empty draft field |
+| Snap right, reload at 900 × 600 | 450 × 548 at (450, 52) |
+| Reload the same edge at 360 × 300 | 310 × 248 at (50, 52), controls reachable |
+| Escape on the restored edge at 900 × 600 | Saved free rectangle at (200, 56), 490 × 320 |
+| Bad JSON, empty store, bad edge or rectangle | Preferred 480 × 320 at (210, 56) |
+| Close Draft, open Counter, reload | Draft at preferred bounds, Counter at its saved bounds |
+| Original cases | All passed with no page errors |
+
+The local jsdom smoke test also passed with simulated geometry for the same
+cases. Physical monitors and touch remain untested.
