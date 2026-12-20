@@ -118,3 +118,20 @@ the earlier free-movement corner expectations.
 
 Local simulated geometry also passed all four keyboard directions and restore.
 The browser suite checks preview removal. Visual feel and physical touch remain unreviewed.
+
+## 2026-12-19 saved layout
+
+No browser run is recorded yet. The local jsdom smoke test passed with
+simulated geometry for:
+- keyboard move and resize, then a fresh page with the same storage: same bounds
+  and an empty draft field;
+- snapped right edge restored and recomputed at 360 × 300 as 310 × 248 at
+  (50, 52);
+- ordinary arrow movement freeing a restored edge;
+- bad JSON, an empty store and a bad edge or rectangle: preferred bounds, no
+  thrown error;
+- Close removing that window's entry.
+
+The [runtime cases](SOC-runtime.cjs) now check reload, invalid saved data,
+smaller viewports and snapped versus free positions in Chromium. A receipt
+follows when the workflow run completes.
