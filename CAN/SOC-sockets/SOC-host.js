@@ -1,5 +1,6 @@
 function createCanvas(root) {
   const live = new Map()
+  const store = createLayoutStore(localStorage, 'spqr.canvas.layout.v1')
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
 
   function connect(slot, adapter) {
@@ -29,9 +30,13 @@ function createCanvas(root) {
           left: x + 'px', top: y + 'px', width: width + 'px', height: height + 'px'
         })
         fixture?.resize({x, y, width, height})
+        const {edge, free} = snap.state()
+        store.save(key, edge && free ? {edge, free} : {edge: null, free: {left: x, top: y, width, height}})
       }
 
       const snap = createSnap(panel, adapter, slot, applyBounds)
+      const saved = store.load(key)
+      if (saved) snap.restoreSaved(saved)
       const resize = snap.resize
       function show() {
         if (panel.hidden) {
@@ -53,6 +58,7 @@ function createCanvas(root) {
       close.onclick = () => {
         if (!live.delete(key)) return
         snap.clear()
+        store.remove(key)
         panel.remove()
         slot.focus()
         fixture?.dispose()
