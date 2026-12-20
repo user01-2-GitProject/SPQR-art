@@ -262,6 +262,15 @@ async function run(browser) {
   await slot.click()
   await gripTitle.press('Escape')
   assert.deepEqual(await panel.boundingBox(), free)
+  // A clamped free window does not overwrite its saved rectangle.
+  await page.setViewportSize({width:360, height:300})
+  await page.reload()
+  await slot.click()
+  assert.deepEqual(await panel.boundingBox(), {x:0, y:0, width:360, height:300})
+  await page.setViewportSize({width:900, height:600})
+  await page.reload()
+  await slot.click()
+  assert.deepEqual(await panel.boundingBox(), free)
   // Invalid saved data falls back to the preferred bounds.
   for (const bad of ['not json', '{"version":1,"windows":{}}',
     '{"version":1,"windows":{"[\\"draft\\",\\"first\\"]":{"edge":"Nope","free":{"left":"x"}}}}']) {
