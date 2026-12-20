@@ -25,7 +25,8 @@ one pixel. Tab moves on to the next control.
 and keeps the opposite edge fixed. The host receives the new origin and size
 together, then sends one bounds update to the adapter. The viewport takes
 priority over the declared minimum on small screens. Stow retains the live
-bounds. Close or reload starts a new window at the preferred size.
+bounds. Close clears the saved geometry, so the next open starts at the
+preferred size.
 
 ## Moving a window
 
@@ -36,8 +37,9 @@ text field keeps its usual cursor keys. Stow and Close have separate targets.
 [Movement](COM-move.js) captures the active pointer and tracks its offset
 from the window origin. Release, cancellation or loss of capture ends the
 drag. The host clamps the entire rectangle to the visible viewport. Stow
-keeps the position in memory. Restore rechecks available space. Closing or
-reloading discards the position along with the draft.
+keeps the position. Restore rechecks available space. Close discards the
+position along with the draft; reload keeps the geometry and starts a fresh
+draft.
 
 ## Stacking
 
@@ -64,4 +66,18 @@ the current rectangle free again.
 chosen axis. It keeps the slot row clear when space permits and respects
 each adapter's limits. Two halves can overlap on narrow displays or leave
 a gap on wide ones. A snapped window remembers the edge through stow and
-recomputes its bounds on restore or viewport change. Reload clears the layout.
+recomputes its bounds on restore or viewport change.
+
+## Saved layout
+
+Opening a window again, or reloading the page and opening it, returns the
+position and size it had. A snapped window returns its edge and is recomputed
+for the current viewport. A free window is clamped back into view. Stowed
+windows keep their saved geometry. Close removes it, so the next open starts
+at the preferred size.
+
+[Layout storage](COM-store.js) keeps one versioned entry per component and
+instance pair in browser storage: the free rectangle and, when snapped, the
+edge. Bad, missing or unreadable data is ignored and the preferred bounds are
+used. Fixture content stays in memory and is not saved. Browsers block storage
+for some file URLs; the window then works without saved geometry.
