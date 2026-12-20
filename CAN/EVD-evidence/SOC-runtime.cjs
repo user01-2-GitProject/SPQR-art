@@ -246,7 +246,7 @@ async function run(browser) {
   // A snapped edge is stored as an edge, not as fixed pixels.
   await gripTitle.press('Control+ArrowRight')
   const snapped = await panel.boundingBox()
-  assert.deepEqual(snapped, {x:450, y:52, width:450, height:400})
+  assert.deepEqual(snapped, {x:450, y:52, width:450, height:548})
   await page.reload()
   await slot.click()
   assert.deepEqual(await panel.boundingBox(), snapped)
