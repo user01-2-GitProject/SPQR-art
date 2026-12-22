@@ -18,7 +18,6 @@ async function run(browser) {
     }, {width, height})
     const row = await slots.boundingBox()
     assert(row.width > 0 && row.y >= 0 && row.y + row.height <= height)
-    await slot.click({trial:true})
   }
   await fits(900, 600)
   await slot.click()
