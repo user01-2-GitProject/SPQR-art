@@ -188,3 +188,18 @@ returns no layout instead of stopping the Canvas from starting. Stored data
 remains numbers and one of four edge names, so tampered storage can only move
 a window on its own browser.
 
+
+---
+
+## Entry 011 — One host owns the viewport
+
+The slot row and the windows used to share the page body, and the host watched
+window resize directly. Now one surface host sits between the page and both.
+It fills the viewport, keeps the slot row above the workspace inside the safe
+area, and reports each size change from a ResizeObserver to the compositor's
+viewport handler. The host no longer listens for window resize itself.
+
+A fixed host equal to the viewport keeps the earlier coordinates valid. Window
+bounds still clamp to the viewport, so a smaller display pulls open windows back
+into reach. A stowed window is fitted when it returns. The safe area is wired
+through `env()` and `viewport-fit=cover`; a physical device has not confirmed it.
