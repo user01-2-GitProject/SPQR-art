@@ -25,6 +25,7 @@ async function run(browser) {
   assert.deepEqual(await panel.boundingBox(), {x:200, y:56, width:480, height:320})
   await page.setViewportSize({width: 360, height: 300})
   await fits(360, 300)
+  await page.waitForFunction(() => document.querySelector('section').offsetWidth === 360)
   assert.deepEqual(await panel.boundingBox(), {x:0, y:0, width:360, height:300})
   await panel.getByText('Close').click()
   await page.setViewportSize({width: 900, height: 600})
