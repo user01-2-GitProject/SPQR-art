@@ -82,10 +82,10 @@ function createCanvas(root) {
     }
   }
 
-  window.addEventListener('resize', () => {
+  function viewport() {
     for (const view of live.values()) if (!view.panel.hidden) view.resize()
-  })
-  return {connect, resize(component, instance, width, height) {
+  }
+  return {connect, viewport, resize(component, instance, width, height) {
     live.get(JSON.stringify([component, instance]))?.resize(width, height)
   }}
 }
