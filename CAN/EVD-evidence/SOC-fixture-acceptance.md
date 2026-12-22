@@ -150,3 +150,23 @@ passed at `e2af0f9` with the existing runner.
 
 Local simulated checks also passed for the clamped restore, a missing storage
 object and a blocked storage lookup.
+
+## 2026-12-22 full-screen surface
+
+[Chromium run 51078965388](https://github.com/user01-2-GitProject/SPQR-art/actions/runs/51078965388)
+passed at `f4834d3` for both runners.
+
+| Check | Observed result |
+| --- | --- |
+| `SUR-runtime.cjs` at 900 × 600 and 360 × 300 | The surface filled the viewport and the slot row stayed inside it |
+| Resize to 360 × 300 with Draft open at (200, 56) | Draft clamped to 360 × 300 at (0, 0) |
+| Stow at 900 × 600, resize to 360 × 300, restore | Draft returned clamped to 360 × 300 with focus in the field |
+| `SOC-runtime.cjs` | Earlier fixture and saved layout cases passed with no page errors |
+
+The first two runs failed on the new check: the test clicked the slot through an
+open window and then read the window before it was clamped. The final runner
+checks the slot row bounds and waits for the clamped width.
+
+Local jsdom smoke tests also passed for the fill, open resize, stowed resize and
+the earlier layout cases. Safe area on a physical device and physical display
+removal remain untested.
