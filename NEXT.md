@@ -1,9 +1,9 @@
 # Next task
 
-- Topic: `canvas`
-- Destination: [CAN/SUR-surface/](CAN/SUR-surface/SUR-room.md)
-- Next action: build the full-screen Canvas surface for [Draft and Counter](CAN/SOC-sockets/SOC-fixture.html).
-  One host fills the viewport, keeps the slot row reachable, and reports
-  viewport changes to the compositor. Test a browser resize while windows are
-  open and while they are stowed.
+- Topic: `art`
+- Destination: [CAN/ART-visuals/](CAN/ART-visuals/ART-room.md)
+- Next action: prepare the empty authored scene for approval. Define theme
+  tokens, a candidate still and asset provenance, following
+  [ART-room.md](CAN/ART-visuals/ART-room.md). Jimmy approves the scene before
+  it becomes the live canvas.
 - Room status: [CAN-MANIFEST.md](CAN/CAN-MANIFEST.md).

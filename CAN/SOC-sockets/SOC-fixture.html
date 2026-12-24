@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="en">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Canvas · Socket trial</title>
 <link rel="stylesheet" href="../COM-compositor/COM-resize.css">
+<link rel="stylesheet" href="../SUR-surface/SUR-surface.css">
 <style>
   body { margin:0; background:#17242b; color:#fff4da; font: 1rem system-ui }
   nav, header { display:flex; gap:4px; align-items:center; flex-wrap:wrap }
@@ -23,18 +24,22 @@
   .counter button { min-width:44px }
   .snap-preview { position:fixed; pointer-events:none; z-index:2147483647; box-sizing:border-box; border:2px dashed #e1bb78; background:#e1bb7820 }
 </style>
+<div id="surface">
 <nav aria-label="Canvas slots"><button>Draft</button><button id="counter-slot">Counter</button></nav>
 <main></main>
+</div>
 <script src="../COM-compositor/COM-resize.js"></script>
 <script src="../COM-compositor/COM-move.js"></script>
 <script src="../COM-compositor/COM-stack.js"></script>
 <script src="../COM-compositor/COM-snap.js"></script>
 <script src="../COM-compositor/COM-store.js"></script>
+<script src="../SUR-surface/SUR-surface.js"></script>
 <script src="SOC-host.js"></script>
 <script src="SOC-draft.js"></script>
 <script src="SOC-counter.js"></script>
 <script>
   const canvas = createCanvas(document.querySelector('main'))
+  createSurface(document.querySelector('#surface'), canvas.viewport)
   canvas.connect(document.querySelector('nav button'), draft)
   canvas.connect(document.querySelector("#counter-slot"), counter)
 </script>
