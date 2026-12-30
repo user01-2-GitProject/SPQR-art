@@ -222,3 +222,15 @@ Touching a window ends its movement first, so a drag starts from the true place.
 
 Free windows could cover the slot row and hide the way back to other tools.
 They now stop below it whenever they fit.
+
+---
+
+## Entry 013 — The map shows only what is true
+
+The Colosseum could have been filled with busy figures. Each figure is instead
+one task from the project, and each lamp in the hypogeum is one real check on
+the page. No agents are connected yet, and the map says so. When they arrive
+they should enter through the same project record.
+
+The launch keeps the timing already used in SPQR Desktop. The video never holds
+the workspace: a timer ends the launch whether or not the video plays.

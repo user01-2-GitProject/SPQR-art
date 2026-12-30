@@ -1,0 +1,54 @@
+article:has(> .colosseum) { container-type: size }
+.colosseum { height: 100%; display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 12px }
+.map { min-height: 0; background: #c7b18c; border-radius: 3px; overflow: hidden }
+.map svg { display: block; width: 100%; height: 100% }
+.ledger { overflow: auto; padding: 4px; display: grid; align-content: start; gap: 10px }
+.ledger h3 { margin: 0; font: 1.2rem var(--inscription); color: var(--bronze-lit) }
+.ledger [hidden] { display: none }
+.work { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px }
+.work li { display: grid; gap: 7px; padding: 9px; background: #0f050666; border-left: 3px solid var(--bronze) }
+.work li.amber { border-left-color: #f0a02c }
+.work li strong { font-weight: 600; overflow-wrap: anywhere }
+.work li > span { color: var(--stone-dim) }
+.work li.amber > span { color: #f7b95a }
+.work .bar { align-items: center }
+
+.map text { font: 600 22px var(--inscription); text-anchor: middle; fill: #2c1a11; pointer-events: none }
+.map .fabric, .map .people, .map .lamps { pointer-events: none }
+.place { cursor: pointer; outline: none }
+.ground { fill: #c7b18c }
+.map .place > .joint { stroke: #b59d77; stroke-width: 1.2; fill: none }
+.wall { fill: #dfcba6; stroke: #7b5d3c; stroke-width: 3 }
+.arch { fill: #5a3a27 }
+.gate { fill: #7d1f26; stroke: #f0c57f; stroke-width: 1 }
+.passage { fill: #b98f63; stroke: #7b5d3c; stroke-width: 2 }
+.inner { fill: #7b5d3c }
+.place > path { fill: #cf9f74; stroke: #7b4a30; stroke-width: 2 }
+.place[data-place="curia"] > path { fill: #c4766a }
+.place[data-place="mercatus"] > path { fill: #c9a35a }
+.place[data-place="tabularium"] > path { fill: #a9a58b }
+.place[data-place="officina"] > path { fill: #c98a5c }
+.place[data-place="scriptorium"] > path { fill: #d8bf92 }
+.cavea { fill: #e6d6b6; stroke: #7b5d3c; stroke-width: 2 }
+.tier { fill: none; stroke: #a88b63; stroke-width: 5 }
+.stair { stroke: #8c6f4b; stroke-width: 1.4 }
+.sand { fill: #e3c184; stroke: #7d1f26; stroke-width: 4 }
+.map .place > .pit { fill: #2d1b14; stroke: #7d1f26; stroke-width: 2 }
+.map .place > .vault { fill: none; stroke: #71503a; stroke-width: 3 }
+.map [data-place="hypogeum"] text { fill: #f3e2c0; font-size: 18px; paint-order: stroke; stroke: #2d1b14; stroke-width: 5px }
+.ready .sand { fill: #f2d58e; stroke: #6d7d2f; stroke-width: 8 }
+.place.amber > path:first-child { stroke: #f0a02c; stroke-width: 6 }
+.place[aria-pressed="true"] text { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px }
+.place:is(:hover, :focus-visible) > :is(path:first-child, ellipse) { filter: brightness(1.1) }
+.place:focus-visible > :is(path:first-child, ellipse, rect) { stroke: #fff3d6; stroke-width: 7 }
+.lit { fill: #ffd98a; stroke: #fff0c4 }
+.warning { fill: #e0662c; stroke: #ffb27a }
+.person circle { fill: #8a5736; stroke: #33180d; stroke-width: 1 }
+.person path { fill: #fbf1da; stroke: #33180d; stroke-width: 1.2 }
+.person.blocked path { fill: #f0a02c }
+
+@container (max-width: 680px) {
+  .colosseum { height: auto; grid-template-columns: minmax(0, 1fr) }
+  .map { aspect-ratio: 10 / 7 }
+  .map text { font-size: 26px }
+}

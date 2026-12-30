@@ -91,3 +91,21 @@ article { min-height: 0; overflow: auto }
   .shelf button { padding: 7px 8px }
 }
 @media (prefers-reduced-motion: reduce) { .scene::after { transition: none } }
+
+.launch { position: fixed; inset: 0; z-index: 2147483647; display: grid; place-items: center; background: #2a0a0d }
+.launch[hidden] { display: none }
+.launch video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover }
+.launch::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(#2a0a0da3, #2a0a0dc2), radial-gradient(120% 90% at 50% 0, #5a1218b8, transparent 62%);
+}
+.launch p {
+  position: relative; z-index: 1; margin: 0; text-align: center; color: #e8c964;
+  font: 700 clamp(3.5rem, 11vw, 7.5rem)/1 var(--inscription); letter-spacing: 0.34em; text-indent: 0.34em;
+  animation: inscribe 0.9s ease-out;
+}
+.launch small { display: block; margin-top: 1.6rem; font-size: clamp(0.6rem, 1.1vw, 0.8rem); letter-spacing: 0.48em; text-indent: 0.48em; opacity: 0.8 }
+.launch[data-phase="leaving"] { pointer-events: none; opacity: 0; transition: opacity 0.5s ease-out 0.32s }
+.launch[data-phase="leaving"] p { opacity: 0; transition: opacity 0.32s ease-out }
+@keyframes inscribe { from { opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .launch p { animation: none } }

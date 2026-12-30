@@ -20,3 +20,9 @@ option { background: var(--oxblood); color: var(--stone) }
 .projects em { color: var(--bronze-lit) }
 .notes, .page { display: block; box-sizing: border-box; width: 100%; height: 100%; border: 0; resize: none }
 .page { background: #f6f1e7 }
+.page[hidden] { display: none }
+.preview { height: 100%; display: grid; grid-template-rows: auto auto 1fr; gap: 8px }
+.preview .stage { grid-row: 3; min-height: 0; overflow: auto }
+.preview .page { margin: 0 auto }
+[aria-pressed="true"]:is(button) { background: var(--oxblood-lit); border-color: var(--bronze-lit) }
+.tasks small { color: var(--stone-dim) }

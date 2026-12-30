@@ -5,7 +5,7 @@ const { pathToFileURL } = require('node:url')
 
 const titles = {
   builder: 'Officina · Builder', preview: 'Speculum · Preview', notes: 'Scriptorium · Notes',
-  tasks: 'Agenda · Tasks', projects: 'Tabularium · Projects'
+  tasks: 'Agenda · Tasks', projects: 'Tabularium · Projects', colosseum: 'Colosseum · Work map'
 }
 const picture = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64')
 
@@ -40,6 +40,11 @@ async function run(browser) {
     await page.mouse.up()
   }
 
+  const launch = page.locator('.launch')
+  assert(await launch.isVisible())
+  await page.waitForFunction(() => document.querySelector('.launch video').currentTime > 0.3)
+  if (process.env.SHOTS) { await page.waitForTimeout(700); await page.screenshot({path: process.env.SHOTS + '/0-launch.png'}) }
+  await launch.waitFor({state: 'detached', timeout: 6000})
   assert.equal(await page.locator('nav button').count(), 0)
   assert.equal(await page.locator('section').count(), 0)
   assert(await tile.isHidden())
@@ -51,11 +56,11 @@ async function run(browser) {
   })))
   await shot('1-empty')
 
-  await choose('tasks', 'preview', 'builder', 'projects', 'notes')
+  await choose('tasks', 'preview', 'builder', 'projects', 'notes', 'colosseum')
   assert.deepEqual(await page.locator('nav button').allInnerTexts(), Object.values(titles))
   for (const name of Object.keys(titles)) await slot(name).click()
   await settled()
-  assert.equal(await page.locator('section:visible').count(), 5)
+  assert.equal(await page.locator('section:visible').count(), 6)
 
   for (const [name] of Object.entries(titles)) {
     await slot(name).click()
@@ -88,12 +93,14 @@ async function run(browser) {
   boxes.forEach((a, i) => boxes.slice(i + 1).forEach(b => assert(
     a.right <= b.left || b.right <= a.left || a.bottom <= b.top || b.bottom <= a.top, 'tiles overlap')))
   await page.getByRole('button', {name: 'Stagger'}).click()
-  assert.equal(new Set(await page.locator('section').evaluateAll(all => all.map(e => e.style.left))).size, 5)
+  assert.equal(new Set(await page.locator('section').evaluateAll(all => all.map(e => e.style.left))).size, 6)
   await shot('2-stagger')
   await tile.click()
 
   const builder = panel('builder')
   const view = panel('preview').frameLocator('iframe')
+  await panel('preview').getByText('Nothing to show yet').waitFor()
+  assert(await panel('preview').getByRole('button', {name: 'Open in a new tab'}).isDisabled())
   const add = kind => builder.getByRole('button', {name: '+ ' + kind}).click()
   await add('Heading')
   await page.keyboard.type('Ave <b>Roma</b>')
@@ -128,6 +135,12 @@ async function run(browser) {
   }).catch(() => {})
   assert.equal(await view.locator('body').evaluate(e => getComputedStyle(e).backgroundColor), 'rgb(236, 237, 220)')
 
+  await panel('preview').getByRole('button', {name: 'Phone'}).click()
+  assert.equal(await panel('preview').locator('iframe').evaluate(e => e.clientWidth), 375)
+  const [whole] = await Promise.all([context.waitForEvent('page'),
+    panel('preview').getByRole('button', {name: 'Open in a new tab'}).click()])
+  await whole.getByText('Bread and circuses').waitFor()
+  await whole.close()
   await panel('notes').locator('textarea').fill('Ask the Senate')
   await panel('preview').locator('iframe').click()
   await front('preview')
@@ -173,7 +186,7 @@ async function run(browser) {
   const layout = () => page.locator('section:visible').evaluateAll(all => Object.fromEntries(all.map(e =>
     [e.ariaLabel, [e.style.left, e.style.top, e.style.width, e.style.height, e.style.zIndex]])))
   const before = await layout()
-  assert.equal(Object.keys(before).length, 3)
+  assert.equal(Object.keys(before).length, 4)
   await page.reload()
   await settled()
   assert.deepEqual(await layout(), before)
@@ -187,7 +200,7 @@ async function run(browser) {
   assert.equal(await panel('tasks').count(), 0)
   assert.equal(await slot('tasks').count(), 0)
   await page.reload()
-  assert.equal(await page.locator('nav button').count(), 4)
+  assert.equal(await page.locator('nav button').count(), 5)
 
   for (let i = 0; i < 6; i++) {
     await slot('notes').click()
@@ -227,7 +240,7 @@ async function run(browser) {
   await panel('notes').locator('textarea').fill('Unsaved')
   await page.getByText('could not save your last change').waitFor()
   assert.deepEqual(errors, [])
-  console.log(browser.version(), 'PASS five tools, layout, projects, reload, motion and narrow screen')
+  console.log(browser.version(), 'PASS six tools, layout, projects, reload, motion and narrow screen')
 }
 
 chromium.launch({executablePath: process.env.CHROMIUM})

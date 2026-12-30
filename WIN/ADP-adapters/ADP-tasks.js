@@ -14,7 +14,7 @@ function createTasks(projects) {
         const text = input.value.trim()
         if (!text) return
         input.value = ''
-        projects.update(({tasks}) => tasks.push({text, done: false}))
+        projects.update(({tasks}) => tasks.push({text, done: false, place: 'plaza', blocked: false}))
         input.focus()
       }
       function draw() {
@@ -28,6 +28,7 @@ function createTasks(projects) {
             list.children[index].querySelector('input').focus()
           }
           return part('li', {}, part('label', {}, box, part('span', {textContent: task.text})),
+            part('small', {textContent: task.done ? '' : workPlaces[task.place].label + (task.blocked ? ', blocked' : '')}),
             part('button', {textContent: 'Remove', ariaLabel: 'Remove ' + task.text, onclick: () => {
               projects.update(({tasks: all}) => all.splice(index, 1))
               input.focus()

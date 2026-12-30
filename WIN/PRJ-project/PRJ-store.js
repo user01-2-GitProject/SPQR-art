@@ -10,7 +10,10 @@ function createProjects(report) {
       name: text(data.name) || 'Untitled project',
       style: Object.hasOwn(pageStyles, data.style) ? data.style : 'marble',
       notes: text(data.notes),
-      tasks: items(data.tasks).map(task => ({text: text(task.text), done: task.done === true})),
+      tasks: items(data.tasks).map(task => ({
+        text: text(task.text), done: task.done === true, blocked: task.blocked === true,
+        place: Object.hasOwn(workPlaces, task.place) ? task.place : 'plaza'
+      })),
       blocks: items(data.blocks).filter(block => Object.hasOwn(blockKinds, block.kind)).map(block => ({
         kind: block.kind,
         ...Object.fromEntries(Object.keys(blockKinds[block.kind].fields).map(name => [name, text(block[name])]))

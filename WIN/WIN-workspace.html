@@ -7,6 +7,7 @@
 <link rel="stylesheet" href="../CAN/SUR-surface/SUR-surface.css">
 <link rel="stylesheet" href="../CAN/ART-visuals/ART-theme.css">
 <link rel="stylesheet" href="ADP-adapters/ADP-tools.css">
+<link rel="stylesheet" href="../COL/MAP-map/MAP-colosseum.css">
 <div id="surface">
   <div class="scene" aria-hidden="true"></div>
   <div class="shelf">
@@ -22,6 +23,10 @@
 </div>
 <div id="rack" class="rack" popover><h2>Choose your tools</h2></div>
 <p class="problem" role="status"></p>
+<div class="launch" aria-hidden="true" hidden>
+  <video src="../CAN/ART-visuals/ART-market-pulse.mp4" poster="../CAN/ART-visuals/ART-market.webp" muted playsinline preload="auto"></video>
+  <p>SPQR<small>SENATVS POPVLVSQVE ROMANVS</small></p>
+</div>
 <script src="../CAN/COM-compositor/COM-resize.js"></script>
 <script src="../CAN/COM-compositor/COM-move.js"></script>
 <script src="../CAN/COM-compositor/COM-stack.js"></script>
@@ -29,10 +34,12 @@
 <script src="../CAN/COM-compositor/COM-store.js"></script>
 <script src="../CAN/COM-compositor/COM-arrange.js"></script>
 <script src="../CAN/MOT-motion/MOT-window.js"></script>
+<script src="../CAN/MOT-motion/MOT-launch.js"></script>
 <script src="../CAN/SUR-surface/SUR-surface.js"></script>
 <script src="../CAN/SOC-sockets/SOC-host.js"></script>
 <script src="../CAN/SOC-sockets/SOC-rack.js"></script>
 <script src="PRJ-project/PRJ-page.js"></script>
+<script src="PRJ-project/PRJ-work.js"></script>
 <script src="PRJ-project/PRJ-store.js"></script>
 <script src="ADP-adapters/ADP-parts.js"></script>
 <script src="ADP-adapters/ADP-builder.js"></script>
@@ -40,16 +47,17 @@
 <script src="ADP-adapters/ADP-notes.js"></script>
 <script src="ADP-adapters/ADP-tasks.js"></script>
 <script src="ADP-adapters/ADP-projects.js"></script>
+<script src="../COL/MAP-map/MAP-colosseum.js"></script>
 <script>
   const problem = document.querySelector('.problem')
   const projects = createProjects(message => { problem.textContent = message })
   const canvas = createCanvas(document.querySelector('main'), createMotion())
   createSurface(document.querySelector('#surface'), canvas.viewport)
   createRack(document.querySelector('.shelf nav'), document.querySelector('#rack'), canvas,
-    [createBuilder, createPreview, createNotes, createTasks, createProjectShelf].map(create => create(projects)))
+    [createBuilder, createPreview, createNotes, createTasks, createProjectShelf, createColosseum].map(create => create(projects)))
   for (const button of document.querySelectorAll('[data-arrange]'))
     button.onclick = () => canvas.arrange(arrangements[button.dataset.arrange])
   document.querySelector('#stow-all').onclick = canvas.stowAll
-  canvas.reopen()
+  playLaunch(document.querySelector('.launch'), canvas.reopen)
 </script>
 </html>

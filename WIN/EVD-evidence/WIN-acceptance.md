@@ -42,3 +42,18 @@ and a window grabbed during its opening movement followed the pointer.
 
 Not tested: touch, pen, physical monitor removal, Firefox, Safari and a
 performance budget. Jimmy has not yet approved the artwork or the feel of motion.
+
+## 2026-12-29 launch, preview and Colosseum
+
+[WIN-runtime.cjs](WIN-runtime.cjs) passed again in the same Chromium with six
+tools. The table and captures above show the earlier five-tool run.
+
+| Check | Observed result |
+| --- | --- |
+| First open | The market video advances, then the launch leaves by itself |
+| Colosseum window | Same move, resize, snap, stow and restore checks as the others |
+| Preview with no blocks | Says what to do; Open in a new tab is disabled |
+| Phone size | The page is 375 pixels wide |
+| Open in a new tab | The same page opens |
+
+Map results are in [COL-acceptance.md](../../COL/EVD-evidence/COL-acceptance.md).

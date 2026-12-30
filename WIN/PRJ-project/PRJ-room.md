@@ -19,6 +19,9 @@ fields are dropped.
 [PRJ-page.js](PRJ-page.js) turns blocks into one self-contained HTML file. Text
 is escaped, only web and mail links are kept, and the page allows no scripts.
 
+[PRJ-work.js](PRJ-work.js) names the places a task can be and checks the page for
+missing headings, text, addresses, pictures and descriptions.
+
 ## Limits
 
 Projects live in one browser, which usually allows about 5 MB. Pictures are

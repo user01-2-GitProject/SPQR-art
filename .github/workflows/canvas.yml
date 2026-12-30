@@ -9,6 +9,7 @@ on:
       - 'CAN/SUR-surface/**'
       - 'CAN/EVD-evidence/SOC-runtime.cjs'
       - 'CAN/EVD-evidence/SUR-runtime.cjs'
+      - 'COL/**'
       - 'WIN/**'
       - '.github/workflows/canvas.yml'
 permissions:
@@ -24,3 +25,4 @@ jobs:
       - run: node CAN/EVD-evidence/SOC-runtime.cjs
       - run: node CAN/EVD-evidence/SUR-runtime.cjs
       - run: node WIN/EVD-evidence/WIN-runtime.cjs
+      - run: node COL/EVD-evidence/COL-runtime.cjs

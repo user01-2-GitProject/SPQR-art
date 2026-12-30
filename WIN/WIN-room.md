@@ -24,10 +24,11 @@ install. Press Choose tools, tick what you want, and select a tool in the top ro
 | Tool | Use |
 | --- | --- |
 | Officina · Builder | Add, edit, reorder and remove page blocks; pick a page style |
-| Speculum · Preview | See the page change while it is built |
+| Speculum · Preview | See the work so far at full, tablet or phone width, or in its own tab |
 | Scriptorium · Notes | Keep notes with the project |
 | Agenda · Tasks | List and tick off work |
 | Tabularium · Projects | Name, switch, delete, save, open and export projects |
+| Colosseum · Work map | See and direct the project's work; built in [COL](../COL/COL-room.md) |
 
 ## Done when
 

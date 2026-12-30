@@ -8,7 +8,8 @@ a complete artwork. Tools enter through contracts owned by SPQR rather than
 bringing their source project's architecture with them.
 
 The canonical Canvas room is [CAN/](CAN/CAN-MANIFEST.md). The tools and the assembled
-workspace are in [WIN/](WIN/WIN-MANIFEST.md).
+workspace are in [WIN/](WIN/WIN-MANIFEST.md). The Colosseum work map is in
+[COL/](COL/COL-MANIFEST.md).
 
 ```mermaid
 flowchart TD
@@ -33,7 +34,8 @@ into its strip and revealing the Roman Canvas.*
 
 ## 2. Here is how to read it
 
-- Product rooms name responsibilities: `CAN` means Canvas, `WIN` means Windows.
+- Product rooms name responsibilities: `CAN` means Canvas, `WIN` means Windows,
+  `COL` means Colosseum.
 - Subfolders name their responsibility: `SUR-surface`, `COM-compositor`,
   `SOC-sockets`, `ART-visuals`, `MOT-motion`, and `EVD-evidence`.
 - Files begin with their room or responsibility code, followed by their purpose.
