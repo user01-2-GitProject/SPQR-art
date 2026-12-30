@@ -26,3 +26,11 @@ The southeast cutaway exposes five collections from left to right in the gallery
 [Inside the vaulted passage](EVD-evidence/IMG-COL-passage-01.png)
 
 In COL-districts.blend, Vaulted ambulacrum follows the five districts. South stair and East stair each rise from the 2.6 m district floor to the 15.7 m upper walkway in four flights of 18 steps. Three smaller steps descend to the 2 m lower walkway at each end. These are modelled routes. Agent navigation and collision clearance remain untested.
+
+## Hypogeum
+
+[Editable lift study](COL-hypogeum.blend) · [Underground layout](EVD-evidence/IMG-COL-hypogeum-01.png) · [Hoist detail](EVD-evidence/IMG-COL-hoist-01.png) · [Motion test](EVD-evidence/VID-COL-hoist-01.mp4)
+
+The isolated scene uses the 14 lateral corridors from district revision ccd751a. Eight staggered hoists carry sample chests. Play frames 1–144 at 24 fps. Hoist 03 starts at −4.79 m and reaches arena height (+0.82 m) on frame 73. The 12 fps video samples every other frame.
+
+The motion is keyed. It demonstrates a proposed automation metaphor. There is no live job data, load simulation, deck opening or navigation integration.
