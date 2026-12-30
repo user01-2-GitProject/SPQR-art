@@ -20,3 +20,9 @@ Copied from the November 19 historical-colosseum prototype, historical-colosseum
 [Editable scene](COL-districts.blend) · [Overview](EVD-evidence/IMG-COL-overview-01.png) · [District gallery](EVD-evidence/IMG-COL-districts-01.png)
 
 The southeast cutaway exposes five collections from left to right in the gallery. Scriptorium has writing desks, Officina has easels, Tabularium has archive drawers, Curia has a council table and Mercatus has striped stalls. These are schematic furnishings for review. Runtime integration remains open.
+
+## Circulation
+
+[Inside the vaulted passage](EVD-evidence/IMG-COL-passage-01.png)
+
+In COL-districts.blend, Vaulted ambulacrum follows the five districts. South stair and East stair each rise from the 2.6 m district floor to the 15.7 m upper walkway in four flights of 18 steps. Three smaller steps descend to the 2 m lower walkway at each end. These are modelled routes. Agent navigation and collision clearance remain untested.
