@@ -34,3 +34,7 @@ In COL-districts.blend, Vaulted ambulacrum follows the five districts. South sta
 The isolated scene uses the 14 lateral corridors from district revision ccd751a. Eight staggered hoists carry sample chests. Play frames 1–144 at 24 fps. Hoist 03 starts at −4.79 m and reaches arena height (+0.82 m) on frame 73. The 12 fps video samples every other frame.
 
 The motion is keyed. It demonstrates a proposed automation metaphor. There is no live job data, load simulation, deck opening or navigation integration.
+
+## Ideas under discussion
+
+[Arena encounters, campaign finales and decorations](COL-room.md#arena-and-campaign-ideas) are proposals. The work map and Blender studies do not implement them.
