@@ -36,7 +36,8 @@ text field keeps its usual cursor keys. Stow and Close have separate targets.
 
 [Movement](COM-move.js) captures the active pointer and tracks its offset
 from the window origin. Release, cancellation or loss of capture ends the
-drag. The host clamps the entire rectangle to the visible viewport. Stow
+drag. The host clamps the entire rectangle to the visible viewport and keeps it
+below the slot row when the window fits there. Stow
 keeps the position. Restore rechecks available space. Close discards the
 position along with the draft; reload keeps the geometry and starts a fresh
 draft.
@@ -82,3 +83,15 @@ instance pair in browser storage: the free rectangle and, when snapped, the
 edge. Bad, missing or unreadable data is ignored and the preferred bounds are
 used. Fixture content stays in memory and is not saved. Browsers block storage
 for some file URLs; the window then works without saved geometry.
+
+The same entry list records which windows were open, back to front. A page that
+calls `canvas.reopen()` after connecting its slots gets them back in that order.
+Stowed windows stay stowed. The fixture page does not call it.
+
+## Arranging
+
+`canvas.arrange(layout)` places every open window at once and saves the result.
+[Arrangements](COM-arrange.js) supplies `tile`, a grid that fills the space below
+the slot row, and `stagger`, a stepped overlap with every title in reach.
+A window's minimum size wins, so tiles can overlap on a small screen.
+`canvas.stowAll()` stows every open window.

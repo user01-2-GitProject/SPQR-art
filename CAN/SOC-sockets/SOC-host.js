@@ -1,10 +1,23 @@
-function createCanvas(root) {
+function createCanvas(root, motion) {
   const live = new Map()
+  const slots = new Map()
   const store = createLayoutStore((() => { try { return localStorage } catch { return null } })(), 'spqr.canvas.layout.v1')
   const clamp = (value, low, high) => Math.min(high, Math.max(low, value))
 
+  const identity = (component, instance) => JSON.stringify([component, instance])
+
+  function visible() {
+    return Array.from(live).filter(([, view]) => !view.panel.hidden)
+      .sort(([, a], [, b]) => a.panel.style.zIndex - b.panel.style.zIndex)
+  }
+  function remember() {
+    store.saveOpen(visible().map(([key]) => key))
+  }
+
   function connect(slot, adapter) {
-    const key = JSON.stringify([adapter.component, adapter.instance])
+    const key = identity(adapter.component, adapter.instance)
+    const rowBottom = () => slot.parentElement.getBoundingClientRect().bottom
+    slots.set(key, slot)
     slot.onclick = () => {
       if (live.has(key)) return live.get(key).show()
       const panel = document.createElement('section')
@@ -15,7 +28,7 @@ function createCanvas(root) {
       const [stow, close] = panel.querySelectorAll('button')
       const body = panel.querySelector('article')
       root.append(panel)
-      const raise = installStacking(panel, live)
+      const raise = installStacking(panel, live, remember)
       let fixture, last
       let [width, height] = adapter.preferred
       let x = (innerWidth - width) / 2
@@ -25,7 +38,8 @@ function createCanvas(root) {
         width = clamp(w, adapter.min[0], Math.min(innerWidth, adapter.max[0]))
         height = clamp(h, adapter.min[1], Math.min(innerHeight, adapter.max[1]))
         x = clamp(left, 0, innerWidth - width)
-        y = clamp(top, 0, innerHeight - height)
+        const lowest = innerHeight - height
+        y = clamp(top, Math.min(rowBottom(), lowest), lowest)
         Object.assign(panel.style, {
           left: x + 'px', top: y + 'px', width: width + 'px', height: height + 'px'
         })
@@ -35,7 +49,7 @@ function createCanvas(root) {
         store.save(key, edge && free ? {edge, free} : {edge: null, free: {left: x, top: y, width, height}})
       }
 
-      const snap = createSnap(panel, adapter, slot, applyBounds)
+      const snap = createSnap(panel, adapter, rowBottom, applyBounds)
       const saved = store.load(key)
       if (saved) snap.restoreSaved(saved)
       const resize = snap.resize
@@ -44,6 +58,8 @@ function createCanvas(root) {
           panel.hidden = false
           resize()
           fixture?.resume()
+          slot.dataset.state = 'open'
+          motion?.summon(panel, slot)
         }
         raise()
         if (body.contains(last)) last.focus()
@@ -52,22 +68,29 @@ function createCanvas(root) {
 
       stow.onclick = () => {
         snap.clear()
+        motion?.stow(panel, slot)
         panel.hidden = true
+        slot.dataset.state = 'stowed'
         fixture?.suspend()
         slot.focus()
+        remember()
       }
       close.onclick = () => {
         if (!live.delete(key)) return
         snap.clear()
         store.remove(key)
         panel.remove()
+        delete slot.dataset.state
         slot.focus()
+        remember()
         fixture?.dispose()
       }
       body.addEventListener("focusin", event => { last = event.target })
       installMove(panel.querySelector("strong"), snap, (left, top) => resize(width, height, left, top))
-      installResize(panel, adapter, resize)
-      live.set(key, {show, resize, panel})
+      installResize(panel, adapter, rowBottom, resize)
+      for (const type of ['pointerdown', 'keydown'])
+        panel.addEventListener(type, () => motion?.settle(panel), true)
+      live.set(key, {show, resize, rowBottom, panel, stow: () => stow.click(), close: () => close.click()})
       try {
         fixture = adapter.mount(body)
         last = fixture.target
@@ -78,6 +101,8 @@ function createCanvas(root) {
         body.replaceChildren(alert)
       }
       resize()
+      slot.dataset.state = 'open'
+      motion?.summon(panel, slot)
       show()
     }
   }
@@ -85,7 +110,29 @@ function createCanvas(root) {
   function viewport() {
     for (const view of live.values()) if (!view.panel.hidden) view.resize()
   }
-  return {connect, viewport, resize(component, instance, width, height) {
-    live.get(JSON.stringify([component, instance]))?.resize(width, height)
+  function disconnect(component, instance) {
+    const key = identity(component, instance)
+    live.get(key)?.close()
+    slots.get(key).onclick = null
+    slots.delete(key)
+  }
+  function reopen() {
+    for (const key of store.loadOpen()) slots.get(key)?.click()
+  }
+  function arrange(layout) {
+    const views = visible().map(([, view]) => view)
+    if (!views.length) return
+    const top = views[0].rowBottom()
+    layout(views.length, innerWidth, innerHeight - top)
+      .forEach(({width, height, left, top: offset}, index) => {
+        motion?.settle(views[index].panel)
+        views[index].resize(width, height, left, top + offset)
+      })
+  }
+  function stowAll() {
+    for (const [, view] of visible()) view.stow()
+  }
+  return {connect, disconnect, reopen, arrange, stowAll, viewport, resize(component, instance, width, height) {
+    live.get(identity(component, instance))?.resize(width, height)
   }}
 }

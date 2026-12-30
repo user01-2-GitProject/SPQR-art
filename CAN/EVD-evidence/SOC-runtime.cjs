@@ -43,6 +43,8 @@ async function run(browser) {
   await focused(field)
   await reachable()
   await field.fill('Rome')
+  const title = panel.locator('header strong')
+  for (let i = 0; i < 3; i++) await title.press('ArrowDown')
   const original = await panel.boundingBox()
   async function drag(side, dx, dy) {
     const b = await panel.locator('.resize.' + side).boundingBox()
@@ -63,6 +65,10 @@ async function run(browser) {
     await drag(side, -dx, -dy)
     assert.deepEqual(await panel.boundingBox(), original)
   }
+  await drag('n', 0, -60)
+  assert.deepEqual(await panel.boundingBox(), {...original, y:52, height:original.height + 34})
+  await drag('n', 0, 34)
+  assert.deepEqual(await panel.boundingBox(), original)
   await drag('se', 410, 350)
   assert.equal((await panel.boundingBox()).width,800)
   assert.equal((await panel.boundingBox()).height,600)
@@ -71,7 +77,6 @@ async function run(browser) {
   assert.equal((await panel.boundingBox()).height,180)
   await panel.locator('.se').press('ArrowRight')
   await panel.locator('.se').press('Shift+ArrowDown')
-  const title = panel.locator('header strong')
   async function moveTitle(x, y) {
     const b = await title.boundingBox()
     await page.mouse.move(b.x + 12, b.y + 12)

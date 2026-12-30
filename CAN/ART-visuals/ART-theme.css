@@ -1,0 +1,93 @@
+:root {
+  --stone: #efe3cd;
+  --stone-dim: #c9b597;
+  --bronze: #c8924a;
+  --bronze-lit: #f0c57f;
+  --oxblood: #2a1013;
+  --oxblood-deep: #1a0a0c;
+  --oxblood-lit: #7d1f26;
+  --timber: #3b2318;
+  --inscription: Cinzel, "Trajan Pro", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+  --reading: "Source Sans 3", "Noto Sans", system-ui, sans-serif;
+}
+body { margin: 0; background: var(--oxblood-deep); color: var(--stone); font: 1rem/1.45 var(--reading) }
+button, input, textarea, select {
+  font: inherit; color: inherit; box-sizing: border-box;
+  background: #0f0506b3; border: 1px solid #c8924a80; border-radius: 3px; padding: 7px 10px;
+}
+button { cursor: pointer; min-height: 36px; background: var(--timber) }
+button:hover { background: #553323; border-color: var(--bronze-lit) }
+button:disabled { opacity: 0.45; cursor: default }
+::file-selector-button {
+  font: inherit; color: inherit; margin-right: 10px; padding: 3px 10px; cursor: pointer;
+  background: var(--timber); border: 1px solid #c8924a80; border-radius: 3px;
+}
+::placeholder { color: #c9b597b0 }
+:focus-visible { outline: 2px solid var(--bronze-lit); outline-offset: 1px }
+
+.scene {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(#1a0a0ce6, #1a0a0c00 18%, #1a0a0c00 70%, #1a0a0c99),
+    url("ART-market.webp") 50% 40% / cover no-repeat;
+}
+.scene::after {
+  content: ""; position: absolute; inset: 0; background: #1a0a0c; opacity: 0; transition: opacity 0.3s;
+}
+[data-surface]:has(section:not([hidden])) .scene::after { opacity: 0.45 }
+
+.shelf { position: relative; min-width: 0; display: flex; gap: 10px; align-items: center; padding: 8px 10px }
+.shelf nav { flex: 1; min-width: 0; display: flex; gap: 6px; overflow-x: auto; padding: 3px }
+.shelf button { white-space: nowrap; font-family: var(--inscription); letter-spacing: 0.02em; box-shadow: 0 2px 6px #0008 }
+.shelf .choose { background: var(--oxblood-lit); border-color: var(--bronze-lit) }
+.shelf .choose:hover { background: #97282f }
+.shelf nav button::before {
+  content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px;
+  border: 1px solid var(--bronze-lit); transform: rotate(45deg);
+}
+.shelf nav button[data-state]::before { background: linear-gradient(90deg, var(--bronze-lit) 50%, transparent 50%) }
+.shelf nav button[data-state="open"]::before { background: var(--bronze-lit) }
+.arrange { display: flex; gap: 6px }
+[data-surface]:not(:has(section:not([hidden]))) .arrange { display: none }
+
+.rack {
+  position: fixed; inset: 56px auto auto 10px; margin: 0; max-height: calc(100dvh - 76px); overflow: auto;
+  box-sizing: border-box; width: min(420px, calc(100vw - 20px)); padding: 14px;
+  color: var(--stone); background: var(--oxblood); border: 1px solid var(--bronze); border-radius: 4px; box-shadow: 0 18px 50px #000b;
+}
+.rack h2 { margin: 0 0 8px; font: 1.15rem var(--inscription); color: var(--bronze-lit) }
+.rack label { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: center; padding: 9px 4px; cursor: pointer }
+.rack label + label { border-top: 1px solid #c8924a40 }
+.rack input { width: 20px; height: 20px; accent-color: var(--bronze); grid-row: span 2 }
+.rack label strong { font: 1rem var(--inscription) }
+.rack label span { color: var(--stone-dim); font-size: 0.92rem }
+
+section, .window-ghost {
+  position: fixed; box-sizing: border-box; border: 1px solid var(--bronze); border-radius: 4px;
+  background: linear-gradient(#ffffff0d, transparent 48px), var(--oxblood);
+  box-shadow: 0 14px 40px #000a, inset 0 1px #f0c57f59;
+}
+.window-ghost { pointer-events: none; z-index: 2147483646 }
+section { overflow: hidden; padding: 4px 10px 12px }
+section:not([hidden]) { display: grid; grid-template-rows: auto 1fr; gap: 6px }
+section > header { display: flex; gap: 6px; align-items: center; border-bottom: 1px solid #c8924a59; padding-bottom: 4px }
+section > header strong {
+  flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 38px;
+  font: 1.05rem/38px var(--inscription); color: var(--bronze-lit); cursor: grab; touch-action: none; user-select: none;
+}
+section > header strong:active { cursor: grabbing }
+article { min-height: 0; overflow: auto }
+[role="alert"], .problem { padding: 10px; background: var(--oxblood-lit); border-radius: 3px }
+.problem { position: fixed; left: 10px; bottom: 10px; max-width: 520px; z-index: 2147483647 }
+.problem:empty { display: none }
+.snap-preview {
+  position: fixed; pointer-events: none; z-index: 2147483647; box-sizing: border-box;
+  border: 2px dashed var(--bronze-lit); background: #f0c57f26;
+}
+@media (max-width: 760px) {
+  .shelf { flex-wrap: wrap; gap: 6px }
+  .shelf nav { order: 1; flex-basis: 100% }
+  .arrange { margin-left: auto }
+  .shelf button { padding: 7px 8px }
+}
+@media (prefers-reduced-motion: reduce) { .scene::after { transition: none } }
