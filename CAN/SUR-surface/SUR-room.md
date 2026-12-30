@@ -23,10 +23,7 @@ change from a ResizeObserver to the compositor's viewport handler.
 the slot row above the workspace inside the safe area. The fixture page wraps
 its slot row and window root in that one host with `viewport-fit=cover`.
 
-The [workspace page](../../WIN/WIN-workspace.html) adds one scene layer behind the
-slot row and windows, drawn by [ART-theme.css](../ART-visuals/ART-theme.css).
-
 ## Missing
 
-Evidence of the safe area on a physical device. Physical display removal remains
-untested.
+Environmental layer host, the authored empty scene, and evidence of the safe
+area on a physical device. Physical display removal remains untested.

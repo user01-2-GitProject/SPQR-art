@@ -7,8 +7,7 @@ holds real tools, projects, people, and agents. The empty canvas must already be
 a complete artwork. Tools enter through contracts owned by SPQR rather than
 bringing their source project's architecture with them.
 
-The canonical Canvas room is [CAN/](CAN/CAN-MANIFEST.md). The tools and the assembled
-workspace are in [WIN/](WIN/WIN-MANIFEST.md).
+The canonical Canvas room is [CAN/](CAN/CAN-MANIFEST.md).
 
 ```mermaid
 flowchart TD
@@ -33,26 +32,18 @@ into its strip and revealing the Roman Canvas.*
 
 ## 2. Here is how to read it
 
-- Product rooms name responsibilities: `CAN` means Canvas, `WIN` means Windows.
+- Product rooms name responsibilities: `CAN` means Canvas.
 - Subfolders name their responsibility: `SUR-surface`, `COM-compositor`,
   `SOC-sockets`, `ART-visuals`, `MOT-motion`, and `EVD-evidence`.
 - Files begin with their room or responsibility code, followed by their purpose.
-- Worker lanes belong under `MOVE/` only: `I-CODEX`, `II-OPENCODE`, `III-HERMES`, `IV-FREEBUFF`,
-  `V-CLAUDE`.
+- Worker lanes belong under `MOVE/` only: `I-CODEX`, `II-OPENCODE`, `III-HERMES`, `IV-FREEBUFF`.
 - Every folder begins with a small room card. A room card alone means the room
   is prepared but not started.
 
 ## 3. Here is where we are
 
-Open the [workspace](WIN/WIN-workspace.html) in a browser. Choose tools, arrange
-their windows and build a web page without code. Nothing needs installing.
-
-![Five tool windows tiled over the Roman market while a page is being built](WIN/EVD-evidence/IMG-WIN-page-build-tiled-01.webp)
-
-*Builder, Preview, Notes, Tasks and Projects working on one project.*
-
-See the [Canvas manifest](CAN/CAN-MANIFEST.md) and
-[Windows manifest](WIN/WIN-MANIFEST.md) for what remains.
+The first [editable fixture](CAN/SOC-sockets/SOC-fixture.html) runs in a browser. See the
+[Canvas manifest](CAN/CAN-MANIFEST.md) for remaining product gates.
 
 ## 4. Here is what you can do
 

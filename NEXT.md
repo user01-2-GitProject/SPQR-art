@@ -1,10 +1,9 @@
 # Next task
 
-- Topic: `canvas`
-- Destination: [WIN/](WIN/WIN-MANIFEST.md) and [CAN/](CAN/CAN-MANIFEST.md)
-- Next action: Jimmy reviews the [workspace](WIN/WIN-workspace.html): approve or
-  replace the market scene, and judge one full cycle of open, move, snap, stow
-  and restore.
-- After approval: the launch pulse in
-  [MOT-proof-of-life.md](CAN/MOT-motion/MOT-proof-of-life.md), then touch,
-  Firefox and Safari checks.
+- Topic: `art`
+- Destination: [CAN/ART-visuals/](CAN/ART-visuals/ART-room.md)
+- Next action: prepare the empty authored scene for approval. Define theme
+  tokens, a candidate still and asset provenance, following
+  [ART-room.md](CAN/ART-visuals/ART-room.md). Jimmy approves the scene before
+  it becomes the live canvas.
+- Room status: [CAN-MANIFEST.md](CAN/CAN-MANIFEST.md).

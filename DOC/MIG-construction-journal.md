@@ -203,22 +203,3 @@ A fixed host equal to the viewport keeps the earlier coordinates valid. Window
 bounds still clamp to the viewport, so a smaller display pulls open windows back
 into reach. A stowed window is fitted when it returns. The safe area is wired
 through `env()` and `viewport-fit=cover`; a physical device has not confirmed it.
-
----
-
-## Entry 012 — Tools live next door
-
-The Canvas had two fixtures and nothing a person would use. The first real tools
-now live in their own room, `WIN/`, and enter through the same socket. The
-Canvas gained general abilities only: choosing tools, arranging windows,
-reopening the last layout and moving windows to and from their slots.
-
-Project work belongs to a shared project record, not to a window. Closing a tool
-or removing it from the row therefore loses nothing.
-
-Animating the real window made its measured position wrong while it moved.
-Now the window changes state at once and a separate outline does the travelling.
-Touching a window ends its movement first, so a drag starts from the true place.
-
-Free windows could cover the slot row and hide the way back to other tools.
-They now stop below it whenever they fit.

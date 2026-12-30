@@ -170,16 +170,3 @@ checks the slot row bounds and waits for the clamped width.
 Local jsdom smoke tests also passed for the fill, open resize, stowed resize and
 the earlier layout cases. Safe area on a physical device and physical display
 removal remain untested.
-
-## 2026-12-29 slot row stays clear
-
-`SOC-runtime.cjs` and `SUR-runtime.cjs` passed in local Chromium 159.0.8154.112.
-
-| Check | Observed result |
-| --- | --- |
-| Drag the top edge of Draft 60 pixels up from y=86 | Stopped at y=52, the bottom of the slot row; the lower edge stayed fixed |
-| Earlier fixture, layout and surface cases | All passed with no page errors |
-
-The edge checks now start 30 pixels lower, because a window can no longer be
-stretched over the slot row. Workspace results are in
-[WIN-acceptance.md](../../WIN/EVD-evidence/WIN-acceptance.md).

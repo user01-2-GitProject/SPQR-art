@@ -1,18 +1,18 @@
 # CAN manifest
 
-Structural task: DONE; merged. Product implementation: MVP running in the [workspace](../WIN/WIN-room.md); owner approval pending.
+Structural task: DONE; merged. Product implementation: two fixtures verified, Canvas incomplete.
 
 `CAN/` is the sole current Canvas room. Read [CAN-room.md](CAN-room.md) for
 the full product acceptance gate. Worker scratch material belongs in `MOVE/`.
 
 | Folder | Present | Missing | State |
 | --- | --- | --- | --- |
-| `SUR-surface/` | [Viewport host and scene layer](SUR-surface/SUR-room.md) | Device safe-area evidence | Partial |
-| `COM-compositor/` | [Sizing, movement, stacking, snapping, arranging and saved layout](COM-compositor/COM-room.md) | Display-change evidence on physical monitors | Partial |
-| `SOC-sockets/` | [Fixture contract and tool chooser](SOC-sockets/SOC-fixture-contract.md) | Compatibility and capability checks | Draft, Counter and five tools verified |
-| `ART-visuals/` | [Candidate scene and theme](ART-visuals/ART-room.md) | Jimmy's approval, picture origin, sound | Review |
-| `MOT-motion/` | [Summon and stow motion](MOT-motion/MOT-room.md) | Launch pulse, snap motion, owner approval | Partial |
-| `EVD-evidence/` | Structural receipt and [fixture cases](EVD-evidence/SOC-fixture-acceptance.md) | Performance budget, touch | Partial |
+| `SUR-surface/` | [Viewport host](SUR-surface/SUR-room.md) | Environmental layer host, authored scene, device safe-area evidence | Partial |
+| `COM-compositor/` | [Sizing, movement, stacking, snapping and saved layout](COM-compositor/COM-room.md) | Display-change evidence on physical monitors | Partial |
+| `SOC-sockets/` | [First fixture contract](SOC-sockets/SOC-fixture-contract.md) | Compatibility and capability checks | Draft and Counter verified |
+| `ART-visuals/` | Art acceptance criteria | Approved empty scene and provenance | Prepared |
+| `MOT-motion/` | Motion card and proof-of-life specification | Playback and interaction implementation | Prepared |
+| `EVD-evidence/` | Structural receipt and [fixture cases](EVD-evidence/SOC-fixture-acceptance.md) | Full Canvas views and performance | Partial |
 
 See [NEXT.md](../NEXT.md) for the current task.
 
@@ -30,7 +30,6 @@ Existing evidence located during planning:
 
 | Original path | New path | Purpose | Confidence | Dependencies | License | Status |
 |---|---|---|---|---|---|---|
-| `apps/desktop/src/plugins/spqr/assets/colosseum.webp` (spqr-desktop) | [ART-market.webp](ART-visuals/ART-market.webp) | Empty scene still | Candidate | None | Not recorded | `copied` |
 
 Allowed statuses: `candidate`, `copied`, `installed`, `verified`, `rejected`,
 or `deferred`.
