@@ -53,11 +53,3 @@ IDs. Selecting a slot brings its window forward.
 To replace a fixture, close its live instance first and call
 `canvas.connect(slot, replacement)` on the same button. The test swaps
 Counter for Draft and back. Rebinding a live instance is outside this contract.
-
-## Choosing tools
-
-[SOC-rack.js](SOC-rack.js) lists adapters as checkboxes, using each adapter's
-`title` and `summary`. Ticking one adds its slot and connects it. Clearing one
-calls `canvas.disconnect(component, instance)`, which closes its window, and
-removes the slot. The choice is saved in browser storage. A slot carries
-`data-state` of `open` or `stowed` while its window is live.

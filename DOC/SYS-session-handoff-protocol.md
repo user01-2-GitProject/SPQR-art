@@ -57,9 +57,7 @@ MOVE/
 │   └── SESSION/
 ├── III-HERMES/
 │   └── SESSION/
-├── IV-FREEBUFF/
-│   └── SESSION/
-└── V-CLAUDE/
+└── IV-FREEBUFF/
     └── SESSION/
 ```
 

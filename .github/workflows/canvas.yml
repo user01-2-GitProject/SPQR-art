@@ -2,14 +2,11 @@ name: Canvas socket
 on:
   pull_request:
     paths:
-      - 'CAN/ART-visuals/**'
       - 'CAN/COM-compositor/**'
-      - 'CAN/MOT-motion/**'
       - 'CAN/SOC-sockets/**'
       - 'CAN/SUR-surface/**'
       - 'CAN/EVD-evidence/SOC-runtime.cjs'
       - 'CAN/EVD-evidence/SUR-runtime.cjs'
-      - 'WIN/**'
       - '.github/workflows/canvas.yml'
 permissions:
   contents: read
@@ -23,4 +20,3 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: node CAN/EVD-evidence/SOC-runtime.cjs
       - run: node CAN/EVD-evidence/SUR-runtime.cjs
-      - run: node WIN/EVD-evidence/WIN-runtime.cjs

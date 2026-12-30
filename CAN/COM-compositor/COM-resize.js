@@ -1,4 +1,4 @@
-function installResize(panel, adapter, rowBottom, apply) {
+function installResize(panel, adapter, apply) {
   let drag
   const limit = (value, axis, space) =>
     Math.min(space, adapter.max[axis], Math.max(adapter.min[axis], value))
@@ -15,7 +15,7 @@ function installResize(panel, adapter, rowBottom, apply) {
       const width = limit(rect.width + (west ? -dx : side.includes('e') ? dx : 0),
         0, west ? rect.right : innerWidth - rect.left)
       const height = limit(rect.height + (north ? -dy : side.includes('s') ? dy : 0),
-        1, north ? rect.bottom - Math.min(rowBottom(), rect.top) : innerHeight - rect.top)
+        1, north ? rect.bottom : innerHeight - rect.top)
       apply(width, height, west ? rect.right - width : rect.left,
         north ? rect.bottom - height : rect.top)
     }
