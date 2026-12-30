@@ -15,4 +15,8 @@ Status: First work map built and browser tested. Awaiting Jimmy's review.
 
 Copied from the November 19 historical-colosseum prototype, historical-colosseum-prototype.blend and renders/production.png. Blender 5.3 opened the byte-identical scene with eight collections and ProductionCamera. The southeast 120° cutaway hides 234 objects tagged cutaway_hidden.
 
-The district interiors and runtime integration remain unfinished. See [room](COL-room.md).
+## District model
+
+[Editable scene](COL-districts.blend) · [Overview](EVD-evidence/IMG-COL-overview-01.png) · [District gallery](EVD-evidence/IMG-COL-districts-01.png)
+
+The southeast cutaway exposes five collections from left to right in the gallery. Scriptorium has writing desks, Officina has easels, Tabularium has archive drawers, Curia has a council table and Mercatus has striped stalls. These are schematic furnishings for review. Runtime integration remains open.
