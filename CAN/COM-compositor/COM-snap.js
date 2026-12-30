@@ -1,8 +1,8 @@
-function createSnap(panel, adapter, slot, apply) {
+function createSnap(panel, adapter, rowBottom, apply) {
   let edge, saved, preview
   function bounds(side) {
     const horizontal = side === 'Left' || side === 'Right'
-    const top = Math.min(slot.parentElement.getBoundingClientRect().bottom,
+    const top = Math.min(rowBottom(),
       Math.max(0, innerHeight - adapter.min[1]))
     const available = innerHeight - top
     const fit = (target, axis, space) =>
